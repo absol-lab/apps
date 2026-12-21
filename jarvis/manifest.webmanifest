@@ -4,8 +4,8 @@
  "start_url": ".",
  "scope": ".",
  "display": "browser",
- "background_color": "#0b0e13",
- "theme_color": "#0b0e13",
+ "background_color": "#CDC1AC",
+ "theme_color": "#D99A16",
  "icons": [
   {
    "src": "../ai-timeline/icon-192.png",

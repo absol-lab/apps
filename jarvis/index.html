@@ -7,126 +7,130 @@
 <meta name="apple-mobile-web-app-title" content="N.A.G.I.">
 <link rel="apple-touch-icon" href="../ai-timeline/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#100d0a">
+<meta name="theme-color" content="#D99A16">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
 <style>
-  /* UI v1.5: 型は作家図鑑 (zukan unified) から移植。
-     配色 = data-theme wood-wenge (--bg/--bg2/--card/--text/--muted/--accent/--line)、
-     見出し = --headfont (明朝)、ボタン = .seg button (ピル)、
-     カード = .ycard (1px line / radius12 / card地)、行 = .pillrow。
-     凪: 黄よりの白 (#f3eee7) と控えめな金、静かな間。 */
-  :root{
-    --bg:#100d0a; --bg2:#1b1611; --card:#211b15; --card2:#2f261e;
-    --text:#f3eee7; --muted:#c2ab8e; --accent:#ddb55f; --line:#3d3227;
-    --lineStrong:#ad8d66; --danger:#ff6a55; --nav:rgba(27,22,17,.94);
-    --headfont:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
-  }
-  * { box-sizing: border-box; -webkit-touch-callout: none; }
-  body { margin:0; font-family:var(--sans); background:var(--bg); color:var(--text);
-         font-size:15px; line-height:1.65; -webkit-text-size-adjust:100%;
-         padding: max(20px, env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
-         max-width:560px; margin-left:auto; margin-right:auto; }
-  h1 { font-family:var(--headfont); font-weight:400; font-size:26px;
-       letter-spacing:.22em; margin:6px 2px 2px; }
-  h1 .nagi { font-size:13px; letter-spacing:.3em; color:var(--accent); margin-left:10px; }
-  .sub { font-size:12px; color:var(--muted); letter-spacing:.06em; margin:0 2px 12px; }
-  .kicker { font-size:11px; letter-spacing:.34em; color:var(--accent); margin:0 2px 4px; }
-  /* 凪の光: 状態で主役を変える。開始前とカメラなしは金色の光、会話中は映像。
-     光は振る舞いで控えめに変化し、状態は短い文字でも併記する。 */
-  #nagiLight { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    background:radial-gradient(circle at 50% 46%, rgba(221,181,95,.34), rgba(221,181,95,.10) 34%, rgba(16,13,10,0) 68%), var(--bg2);
-    transition:opacity .8s ease; }
-  #nagiLight .core { width:54px; height:54px; border-radius:50%;
-    background:radial-gradient(circle, #f3e9d2 0%, var(--accent) 55%, rgba(221,181,95,0) 72%);
-    transition:transform 1.2s ease, opacity 1.2s ease; opacity:.85; }
-  body[data-state="talk"] #nagiLight .core { transform:scale(1.18); opacity:1; }
-  body[data-state="on"] #nagiLight .core { transform:scale(1.05); opacity:.95; }
-  body[data-state="err"] #nagiLight .core { opacity:.35; }
-  #videoWrap.live-cam #nagiLight { opacity:0; pointer-events:none; }
-  #status { position:static; display:inline-flex; align-items:center; margin:10px 2px 0;
-            background:transparent; border:0; padding:0; color:var(--muted); }
-  /* 開始と終了は同じ位置 (grid重ね)、押せない方は隠す */
-  .row.main { display:grid; grid-template-columns:1fr auto; }
-  #startBtn, #stopBtn { grid-area:1 / 1; }
-  #flipBtn { grid-area:1 / 2; flex:none; min-width:44px; min-height:48px; padding:8px 14px; font-size:13px; }
-  #startBtn:disabled, #stopBtn:disabled { visibility:hidden; }
-  #stopBtn { color:#e8a49a; border-color:#5a3530; background:var(--bg2); }
-  details.fold { margin-top:12px; }
-  details.fold > summary { font-family:var(--headfont); letter-spacing:.14em; font-size:14px;
-    color:var(--muted); padding:10px 2px; min-height:44px; cursor:pointer; list-style:none; }
-  details.fold > summary::-webkit-details-marker { display:none; }
-  details.fold > summary::after { content:"＋"; float:right; color:var(--accent); }
-  details.fold[open] > summary::after { content:"−"; }
-  .goldrule { height:1px; border:0; margin:0 0 14px;
-    background:linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
-    opacity:.55; }
-  /* カード方式: 大きな映像＋名前＋メタの縦カード (図鑑の作家カード型) */
-  #videoWrap { position:relative; border:1px solid var(--line); border-radius:12px;
-               overflow:hidden; background:#000; aspect-ratio:3/4; max-height:46vh; margin:0 auto; }
-  video { width:100%; height:100%; object-fit:cover; display:block; }
-  #status { position:absolute; left:10px; top:10px; background:var(--nav);
-            border:1px solid var(--line); padding:5px 12px;
-            border-radius:999px; font-size:13px; user-select:none; }
-  #dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#888; margin-right:7px; vertical-align:1px; }
-  #dot.on { background:#3ddc84; } #dot.talk { background:var(--accent); } #dot.err { background:var(--danger); }
-  .row { display:flex; gap:8px; margin:12px 0; }
-  /* .seg button 型ピル */
-  button { flex:1; background:var(--bg2); border:1px solid var(--line); color:var(--text);
-           padding:8px 16px; font-size:15px; letter-spacing:.06em; border-radius:999px;
-           font-family:var(--sans); min-height:48px; display:inline-flex; align-items:center;
-           justify-content:center; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
-  button:active { background:var(--card2); }
-  button.primary { background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }
-  button:disabled { opacity:.4; }
-  #jobs { display:none; margin:0 0 10px; }
-  #jobs.show { display:block; }
-  .job { display:flex; align-items:center; gap:8px; background:var(--card);
-         border:1px solid var(--line); border-radius:12px; padding:8px 12px;
-         margin-bottom:6px; font-size:13px; }
-  .job .pill { flex:none; font-size:11px; font-weight:600; padding:2px 9px; border-radius:999px; }
-  .job .pill.accepted { background:var(--card2); color:var(--muted); }
-  .job .pill.running { background:var(--accent); color:var(--bg); }
-  .job .pill.done { background:#1d3a2a; color:#3ddc84; }
-  .job .pill.failed { background:#3a1d1f; color:#ff8a8e; }
-  .job .meta { color:var(--muted); font-size:11.5px; margin-left:auto; flex:none; }
-  /* 文字起こしカード: 本文は明朝 (--bodyfont) */
-  #log, #devlog { background:var(--card); border:1px solid var(--line); border-radius:12px;
-         padding:12px 14px; height:22vh; overflow-y:auto;
-         font-family:var(--headfont); font-size:15.5px; line-height:1.75; }
-  #log .me { color:var(--accent); } #log .ai { color:var(--text); }
-  #log .sys, #devlog .sys { color:var(--muted); font-family:var(--sans); font-size:13px; }
-  .note { background:var(--card); border:1px solid var(--line); border-radius:12px;
-          padding:12px 14px; font-size:12.5px; color:var(--muted); line-height:1.7; margin-top:12px; }
-  input { font-size:16px; }
-  #passPanel { display:none; background:var(--card); border:1px solid var(--lineStrong);
-               border-radius:12px; padding:12px 14px; margin:0 0 10px; }
-  #passPanel.show { display:block; }
-  #passPanel p { margin:0 0 10px; font-size:13.5px; line-height:1.65; color:var(--text); }
-  #passPanel .row { margin:0; }
-  #passInput { flex:2; min-width:0; padding:13px 14px; border-radius:999px;
-               border:1px solid var(--line); background:var(--bg); color:var(--text); }
-  #passSaveBtn { flex:1; }
-  #passChangeBtn { flex:none; font-size:12px; padding:8px 14px; }
+/* UI v1.6: 型は33RPM (music-standalone body.win95 v3.312-v3.322) から移植。
+   配色トークンは data-wtheme="1"、ヘッダーはマスタード #D99A16 (v3.317)、
+   下部バーはDamplow型の画面端タスクバー (v3.322)、ボタンはDamplowの立体ボタン
+   (凸=押せる / 凹=入力・選択・映像)。フォントはDotGothic16。 */
+:root{--bg:#CDC1AC;--panel:#ECE0CC;--panel2:#D8CBB9;--line:#B2AA9C;--tx:#190A05;--sub:#6B5B49;--acc:#631319;
+--wface:#BA9566;--wface2:#D8CBB9;--whi:#FFFADB;--wlight:#ECE0CC;--wshadow:#190A05;--wdark:#190A05;--wsunken:#FFFADB;
+--wfacetx:#190A05;--wfacesub:#6B5B49;--wbtntx:#190A05;--wsunkentx:#190A05;--wtitle:#081531;--wtitletx:#FFFADB;
+--wsel:#D2AF7D;--wseltx:#190A05;--wchip:#631319;--wchiptx:#FFFADB;--wplay:#B38A00;--wplaytx:#190A05;
+--wnav:#081531;--wnavtx:#FFFADB;--wnavface:#BA9566;--wbadge:#631319;--wbadgetx:#FFFADB;
+--wfont:"DotGothic16","MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;--fscale:1}
+body[data-wtheme="2"]{--bg:#1B2742;--panel:#ECE0CC;--tx:#FFFADB;--sub:#A9B4C6;--acc:#B38A00;--wface:#26324E;--wtitle:#B38A00;--wtitletx:#190A05;--wsel:#631319;--wseltx:#FFFADB;--wchip:#B38A00;--wchiptx:#190A05;--wplay:#631319;--wplaytx:#FFFADB;--wnav:#B38A00;--wnavtx:#190A05;--wnavface:#26324E;--wbtntx:#FFFADB}
+body[data-wtheme="3"]{--bg:#ECE0CC;--panel:#FFFADB;--tx:#190A05;--sub:#7A6A56;--wtitle:#4E627E;--wnav:#B38A00;--wnavtx:#190A05}
+body[data-wtheme="4"]{--bg:#E4D6BC;--wface:#D99A16;--wsel:#B38A00;--wplay:#081531;--wplaytx:#FFFADB;--wnav:#631319}
+body[data-wtheme="5"]{--bg:#5E718C;--tx:#FFFADB;--sub:#C9D2DE;--wface:#7286A3;--wtitle:#190A05;--wsel:#D99A16;--wplay:#B38A00;--wnav:#081531;--wnavface:#7286A3;--wbtntx:#FFFADB}
+body[data-wtheme="6"]{--bg:#190A05;--panel:#ECE0CC;--tx:#FFFADB;--sub:#C9B294;--wface:#3A2818;--wface2:#2B1A10;--wbtntx:#FFFADB;--wsel:#631319;--wseltx:#FFFADB;--wplay:#B38A00;--wnav:#B38A00;--wnavtx:#190A05;--wnavface:#3A2818}
+*{box-sizing:border-box;-webkit-touch-callout:none}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--wfont);background:var(--bg);color:var(--tx);font-size:calc(16px*var(--fscale));line-height:1.7;-webkit-font-smoothing:none;-webkit-text-size-adjust:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.grain{background-image:radial-gradient(rgba(25,10,5,.14) 1px,transparent 1px);background-size:5px 5px}
+header{background:#D99A16;color:#190A05;border-bottom:2px solid var(--wdark);box-shadow:inset 0 1px 0 var(--whi);padding:max(10px,env(safe-area-inset-top)) 12px 8px;position:sticky;top:0;z-index:20}
+.hrow{display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto}
+h1{font-size:22px;letter-spacing:.14em;margin:0;font-weight:700}
+h1 .nagi{font-size:14px;margin-left:8px}
+#verBadge{font-size:12px;opacity:.85;margin-left:2px}
+.hsp{flex:1}
+.iconbtn{position:relative;width:44px;height:44px;flex:none;background:var(--panel);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow),2px 2px 0 rgba(0,0,0,.35);font-size:20px;cursor:pointer}
+.iconbtn:active{border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
+#bellbdg{position:absolute;top:-6px;right:-6px;background:var(--wbadge);color:var(--wbadgetx);font-size:11px;min-width:20px;height:20px;line-height:20px;text-align:center;border:1px solid var(--wdark);display:none}
+main{max-width:560px;margin:0 auto;padding:12px}
+.tabpage{display:none}.tabpage.on{display:block}
+.secttl{background:var(--wtitle);color:var(--wtitletx);font-weight:700;letter-spacing:.12em;padding:3px 8px;border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight);margin:14px 0 8px}
+.card{background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:10px;margin-bottom:8px}
+#videoWrap{position:relative;background:#000;aspect-ratio:3/4;max-height:44vh;margin:0 auto;border:2px solid;border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 2px 2px 0 var(--wshadow);overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#nagiLight{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 46%,rgba(221,181,95,.5),rgba(25,10,5,.2) 60%),#241a11;transition:opacity .8s}
+#nagiLight .core{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#f3e9d2,var(--wplay) 55%,transparent 72%);opacity:.85;transition:transform 1.2s,opacity 1.2s}
+body[data-state="talk"] #nagiLight .core{transform:scale(1.18);opacity:1}
+body[data-state="err"] #nagiLight .core{opacity:.35}
+#videoWrap.live-cam #nagiLight{opacity:0;pointer-events:none}
+.row{display:flex;gap:8px;margin:12px 0}
+.row.main{display:grid;grid-template-columns:1fr auto}
+#startBtn,#stopBtn{grid-area:1/1;min-height:56px;font-size:18px;letter-spacing:.2em}
+#flipBtn{grid-area:1/2;min-width:44px;min-height:56px;padding:8px 12px}
+#startBtn:disabled,#stopBtn:disabled{visibility:hidden}
+button{font-family:var(--wfont);background:var(--wface2);color:var(--wbtntx);border-radius:0;border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow),2px 2px 0 rgba(0,0,0,.35);padding:8px 16px;font-size:15px;min-height:48px;cursor:pointer;touch-action:manipulation;user-select:none}
+button:active{border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
+button.primary{background:var(--wplay);color:var(--wplaytx);font-weight:700}
+button.danger{color:#8c2b1d}
+button.on{background:var(--wchip);color:var(--wchiptx)}
+button:disabled{opacity:.45}
+input,select,textarea{font-family:var(--wfont);font-size:16px;background:var(--wsunken);color:var(--wsunkentx);border-radius:0;border:1px solid;border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow);padding:11px 12px;min-height:48px}
+input::placeholder{color:var(--wfacesub)}
+#status{display:flex;align-items:center;gap:7px;margin:10px 2px 0;font-size:14px}
+#dot{width:10px;height:10px;background:#888;border:1px solid var(--wdark)}
+#dot.on{background:#2e9e5b}#dot.talk{background:var(--wplay)}#dot.err{background:#c0392b}
+.statusgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:13px}
+.statusgrid div{background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);padding:5px 8px}
+.statusgrid b{display:block;font-size:11px;color:var(--wfacesub);letter-spacing:.1em}
+#jobs{display:none;margin:0 0 10px}#jobs.show{display:block}
+.job{display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);padding:8px 12px;margin-bottom:6px;font-size:13px}
+.job .pill{flex:none;font-size:11px;padding:2px 9px;border:1px solid var(--wdark);background:var(--wface2)}
+.job .pill.running{background:var(--wplay);color:var(--wplaytx)}
+.job .pill.done{background:#2e9e5b;color:#fff}.job .pill.failed{background:#c0392b;color:#fff}
+.job .meta{margin-left:auto;font-size:11px;color:var(--wfacesub)}
+#log,#devlog{background:var(--wsunken);color:var(--wsunkentx);border:1px solid;border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow);padding:12px;height:52vh;overflow-y:auto;line-height:1.75}
+#log .me{color:var(--acc);font-weight:700}#log .sys,#devlog .sys{color:var(--wfacesub);font-size:13px}
+.note{font-size:13px;line-height:1.7}
+.setgroup{background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);margin-bottom:10px}
+.setrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--wdark);box-shadow:none;padding:11px 12px;min-height:52px;color:var(--wfacetx)}
+.setrow:last-child{border-bottom:0}.setrow:active{background:var(--wsel);color:var(--wseltx)}
+.setrow .val{margin-left:auto;color:var(--wfacesub);font-size:13px;text-align:right}
+.setrow .arr{flex:none}
+.subpage{display:none}.subpage.on{display:block}
+.backbtn{margin-bottom:8px}
+.sliderrow{padding:10px 12px;border-bottom:1px solid var(--wdark)}
+.sliderrow label{display:flex;justify-content:space-between;font-size:14px}
+.sliderrow output{font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:transparent;border:0;box-shadow:none;padding:0;min-height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--wsunken);border:1px solid;border-color:var(--wdark) var(--whi) var(--whi) var(--wdark)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;margin-top:-12px;background:var(--wface2);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),2px 2px 0 rgba(0,0,0,.35)}
+.voicegrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.voicegrid button{min-height:52px;text-align:left}
+.voicegrid small{display:block;color:inherit;opacity:.75;font-size:11px}
+#nav{position:fixed;left:0;right:0;bottom:0;height:calc(66px + env(safe-area-inset-bottom));background:var(--wnavface);border-top:2px solid var(--wnav);box-shadow:inset 0 1px 0 var(--whi);display:flex;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:30}
+#nav button{flex:1 1 0;min-height:0;font-size:14px;padding:4px 2px}
+#nav button.on{background:var(--wnav);color:var(--wnavtx);border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
+#bellpage{position:fixed;inset:auto 8px calc(76px + env(safe-area-inset-bottom)) 8px;max-width:544px;margin:0 auto;background:var(--panel);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),3px 3px 0 rgba(0,0,0,.45);z-index:40;display:none;max-height:60vh;overflow:auto}
+#bellpage.on{display:block}
+#bellpage .secttl{margin:0}
+.hist{padding:10px 12px;border-bottom:1px solid var(--wdark);font-size:14px}
+.hist b{letter-spacing:.08em}
+.searchrow{display:flex;gap:6px;margin-bottom:8px}.searchrow input{flex:1;min-width:0}
+.memoitem{background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);padding:10px 12px;margin-bottom:6px}
+.memoitem .meta{font-size:11px;color:var(--wfacesub)}
+details.fold{margin-top:12px}details.fold>summary{padding:10px 2px;min-height:44px;cursor:pointer}
+:focus-visible{outline:1px dotted var(--acc);outline-offset:2px}
+#passPanel{display:none;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:12px;margin:0 0 10px}#passPanel.show{display:block}#passInput{flex:2;min-width:0}#passSaveBtn{flex:1}
 </style>
 </head>
 <body>
-<h1>N.A.G.I.<span class="nagi">凪</span></h1>
-<div class="kicker">NEED ANYTHING? GOT IT.</div>
-<hr class="goldrule">
-<div class="sub">v1.5 ｜ N.A.G.I.（凪）：開いて開始を押すだけ</div>
-
-<div id="videoWrap">
-  <video id="cam" autoplay playsinline muted></video>
-  <div id="nagiLight" aria-hidden="true"><div class="core"></div></div>
-</div>
+<header><div class="hrow">
+<h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="verBadge">v1.6</span><div class="hsp"></div>
+<button id="bell" class="iconbtn" aria-label="通知">🔔<span id="bellbdg"></span></button>
+<button id="setbtn" class="iconbtn" aria-label="設定">⚙</button>
+</div></header>
+<main>
+<section id="tab-talk" class="tabpage on">
+<div class="secttl">Talk ｜ NEED ANYTHING? GOT IT.</div>
+<div id="videoWrap"><video id="cam" autoplay playsinline muted></video><div id="nagiLight" aria-hidden="true"><div class="core"></div></div></div>
 <div id="status"><span id="dot"></span><span id="statusText">未接続</span></div>
-
-<div class="row main">
-  <button id="startBtn" class="primary">開始</button>
-  <button id="flipBtn">カメラ切替</button>
-  <button id="stopBtn" disabled>終了</button>
+<div class="statusgrid">
+<div><b>接続</b><span id="stConn">未接続</span></div>
+<div><b>会話</b><span id="stConv">待機中</span></div>
+<div><b>デバイス</b><span id="stDev">マイク・カメラ未取得</span></div>
+<div><b>作業</b><span id="stWork">なし</span></div>
 </div>
-
+<div class="row main">
+<button id="startBtn" class="primary">START</button>
+<button id="flipBtn">カメラ切替</button>
+<button id="stopBtn" class="danger" disabled>STOP</button>
+</div>
 <div id="passPanel">
   <p>最初に一度だけ合言葉を入れてほしい。合言葉はこの端末の中だけに保存され、
   通行証の自動発行に使う。Cloudflare側に設定した合言葉と同じものを入れること。</p>
@@ -138,23 +142,15 @@
 </div>
 
 <div class="row">
-  <label style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:48px;width:100%">
+  <label style="display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);padding:10px 14px;min-height:48px;width:100%">
     <input id="audioOnly" type="checkbox" style="width:20px;height:20px">
     カメラなし（音声のみ・カメラ許可を聞かれない）
   </label>
 </div>
 
+</div>
 <div id="jobs" aria-live="polite"></div>
-<details class="fold" open>
-  <summary>文字起こし</summary>
-  <div id="log"></div>
-</details>
-<details class="fold">
-  <summary>ログ（開発者用）</summary>
-  <div id="devlog"></div>
-</details>
-
-<details class="fold"><summary>説明</summary><p class="note">
+<details class="fold"><summary>説明</summary><div class="card note" id="aboutNote">
 N.A.G.I.は凪。Not A Great Intelligence（大した知能じゃない）、Need Anything? Got It.（何か必要？任せて）。N+AGIで、AGIではない。
 使える道具は現在時刻、計算、Wikipedia検索、試験メモ（この端末内だけ）まで。
 翔万の基本プロフィールだけを記憶として持っている。日記・家計・秘密・アカウントとは接続していない。日記の中身や秘密は話さないでほしい
@@ -165,31 +161,45 @@ N.A.G.I.は凪。Not A Great Intelligence（大した知能じゃない）、Nee
 他アプリへの切替では、iPhoneの仕様でマイクとこのページの処理が止まる。
 バックグラウンド通話はMuseアプリ内音声が担当で、ここは画面を開いて使う場所。
 マイク／カメラの許可を毎回聞かれる場合は、Safariでこのページを開き、アドレス欄左のページメニュー→「ウェブサイトの設定」でカメラとマイクを「許可」にすると次から聞かれない（ホーム画面のアイコンから開く場合は、追加時に「Webアプリとして開く」をオフにしてSafariで開く形にすること）。
-</p></details>
-
+</div></details>
+</section>
+<section id="tab-transcript" class="tabpage">
+<div class="secttl">文字起こし</div>
+<div class="searchrow"><input id="trSearch" type="search" placeholder="文字起こしを検索" aria-label="文字起こしを検索"><button id="trCopy">コピー</button></div>
+<div id="log"></div>
+<p class="note" id="dataNote"></p><div id="devlog" style="display:none"></div>
+</section>
+<section id="tab-memo" class="tabpage">
+<div class="secttl">メモ（明示保存したもの）</div>
+<div class="searchrow"><input id="memoSearch" type="search" placeholder="メモを検索" aria-label="メモを検索"></div>
+<div class="searchrow"><input id="memoInput" type="text" placeholder="メモを書く（個人情報は入れない）" aria-label="メモ"><button id="memoAdd">保存</button></div>
+<div id="memoList"></div>
+</section>
+<section id="tab-settings" class="tabpage">
+<div id="setHome">
+<div class="secttl">設定</div>
+<div class="setgroup" id="setList"></div>
+</div>
+<div id="setSub" class="subpage">
+<button class="backbtn" id="setBack">← 設定へ戻る</button>
+<div class="secttl" id="setSubTitle">設定</div>
+<div id="setSubBody"></div>
+</div>
+</section>
+</main>
+<div id="bellpage" role="dialog" aria-label="通知">
+<div class="secttl">通知 ｜ 更新履歴</div>
+<div id="histList"></div>
+<div style="padding:10px"><button id="bellClose" style="width:100%">閉じる</button></div>
+</div>
+<nav id="nav">
+<button data-tab="talk" class="on">Talk</button>
+<button data-tab="transcript">文字起こし</button>
+<button data-tab="memo">メモ</button>
+<button data-tab="settings">設定</button>
+</nav>
 <script>
 "use strict";
-/* ============================================================
-   N.A.G.I. 段階1 アーキテクチャ
-   ------------------------------------------------------------
-   [音声AIに依存しない層]  ← 付け替え時にそのまま残る
-     TOOL_DEFS        : 道具の定義（中立なJSON Schema形式）
-     calculateExpr()  : 安全な計算パーサ（eval不使用）
-     ToolRuntime      : 道具の実行＋処理状態（受付/実行中/完了/失敗）管理
-   [音声AIアダプタ層]      ← 付け替え時にここだけ書き替える
-     GeminiAdapter    : 接続・音声/映像送信・文字起こし・toolCall受信・
-                        toolResponse返却を、上の層の言葉に翻訳する
-   アダプタの契約:
-     new Adapter(handlers)  handlers = { onReady, onClose, onError,
-       onTranscript(who,text), onAudio(base64pcm24k), onInterrupted,
-       onToolCalls([{id,name,args}]) -> Promise<[{id,name,response}]>,
-       onToolCancel([id]) }
-     adapter.connect(token) / sendAudio(b64) / sendVideo(b64jpeg)
-     / sendText(text) / close()
-   GPT-Live等へ替える時は、この契約を満たすアダプタを1つ書いて
-   start() 内の生成箇所を差し替える。TOOL_DEFS と ToolRuntime は不変。
-   ============================================================ */
-
 /*TOOLS_START*/
 // ---- 道具の定義（音声モデル中立） ----
 const TOOL_DEFS = [
@@ -571,14 +581,15 @@ function setStatus(text, cls) {
   $("dot").className = cls || "";
   document.body.dataset.state = cls || "idle";
   const audioOnly = $("audioOnly") && $("audioOnly").checked;
-  const liveCam = (cls === "on" || cls === "talk") && !audioOnly;
+  const liveCam = (cls === "on" || cls === "talk") && !audioOnly && stream && stream.getVideoTracks()[0];
   $("videoWrap").classList.toggle("live-cam", !!liveCam);
+  if (window.__nagiStatus) window.__nagiStatus(text, cls);
 }
 function addLine(cls, text) {
   const d = document.createElement("div");
   d.className = cls; d.textContent = text;
   const box = cls === "sys" ? $("devlog") : logEl; // ログは開発者用に分離
-  box.appendChild(d); box.scrollTop = box.scrollHeight;
+  box.appendChild(d); box.scrollTop = box.scrollHeight; if(window.__nagiLine)window.__nagiLine(cls,text);
   return d;
 }
 function appendTo(line, cls, prefix, text) {
@@ -656,7 +667,8 @@ async function fetchToken() {
   try {
     res = await fetch(RELAY_URL + "/api/token", {
       method: "POST",
-      headers: { "X-Jarvis-Pass": pass },
+      headers: { "X-Jarvis-Pass": pass, "Content-Type": "application/json" },
+      body: JSON.stringify(window.__nagiVoiceSettings ? window.__nagiVoiceSettings() : {}),
     });
   } catch {
     throw new Error("通行証の発行先に届かなかった（通信エラー）");
@@ -672,14 +684,15 @@ async function fetchToken() {
     throw new Error("発行回数の上限に達した。しばらく待ってほしい");
   if (!res.ok || !data.token)
     throw new Error("通行証を発行できなかった（HTTP " + res.status + "）");
-  return { token: data.token, memory: data.memory || "" };
+  return { token: data.token, memory: data.memory || "", voice: data.voice || "", tuningInstruction: data.tuningInstruction || "" };
 }
 // 記憶（基本プロフィール）は公開コードには無く、合言葉が合った時だけ
 // 発行中継から渡される。端末にも保存せず、その接続のsetupにだけ入れる。
-function setupWithMemory(memory) {
-  if (!memory) return GEMINI_SETUP;
+function setupWithMemory(memory, voice, tuningInstruction) {
   const setup = JSON.parse(JSON.stringify(GEMINI_SETUP));
-  setup.systemInstruction.parts[0].text += "\n" + memory;
+  if (memory) setup.systemInstruction.parts[0].text += "\n" + memory;
+  if (tuningInstruction) setup.systemInstruction.parts[0].text += "\n" + tuningInstruction;
+  if (voice) setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName = voice;
   return setup;
 }
 function scheduleReconnect(reason) {
@@ -688,7 +701,7 @@ function scheduleReconnect(reason) {
     wantSession = false;
     setStatus("切断", "err");
     addLine("sys", "自動再接続を5回試みたが繋がらなかった。開始を押すと最初から試せる。");
-    setStartEnabled(true, "開始");
+    setStartEnabled(true, "START");
     return;
   }
   reconnectAttempts++;
@@ -775,7 +788,7 @@ async function start() {
   reconnectAttempts = 0;
   firstConnect = true;
   setStartEnabled(false, "接続中…");
-  if (!await ensureCamera()) { wantSession = false; setStartEnabled(true, "開始"); return; }
+  if (!await ensureCamera()) { wantSession = false; setStartEnabled(true, "START"); return; }
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   await audioCtx.resume();
   playAt = audioCtx.currentTime;
@@ -786,18 +799,18 @@ async function connectOnce() {
   if (!wantSession) return;
   setStatus("接続中…", "");
   let token = tokenFromFragment();
-  let memory = "";
+  let memory = "", voice = "", tuningInstruction = "";
   if (token) {
     // 旧方式のリンクで開かれた場合の互換。使い終わったら自動発行へ移る。
     history.replaceState(null, "", location.pathname + location.search);
   } else {
-    try { const issued = await fetchToken(); token = issued.token; memory = issued.memory; }
+    try { const issued = await fetchToken(); token = issued.token; memory = issued.memory; voice = issued.voice; tuningInstruction = issued.tuningInstruction; }
     catch (e) {
       addLine("sys", String((e && e.message) || e));
       if (reconnectAttempts > 0) { scheduleReconnect("通行証を取れなかった。"); return; }
       wantSession = false;
       setStatus("未接続", "err");
-      setStartEnabled(true, "開始");
+      setStartEnabled(true, "START");
       return;
     }
   }
@@ -833,7 +846,7 @@ async function connectOnce() {
     },
     onAudio(data) { playPcm24(data); },
     onInterrupted() { stopPlayback(); },
-    onTurnComplete() { curMe = null; curAi = null; if (sessionLive) setStatus("聞いてる", "on"); },
+    onTurnComplete() { if(window.__nagiTurn)window.__nagiTurn(curMe,curAi); curMe = null; curAi = null; if (sessionLive) setStatus("聞いてる", "on"); },
     async onToolCalls(calls) {
       return Promise.all(calls.map(c => runtime.execute(c)));
     },
@@ -843,7 +856,7 @@ async function connectOnce() {
     },
     onServerError(err) { addLine("sys", "エラー: " + JSON.stringify(err).slice(0, 200)); },
   });
-  adapter.connect(token, setupWithMemory(memory));
+  adapter.connect(token, setupWithMemory(memory, voice, tuningInstruction));
 }
 
 function startMic() {
@@ -854,13 +867,14 @@ function startMic() {
     if (!adapter || !adapter.live) return;
     if (document.hidden) return; // 背面では無駄送信しない
     const input = e.inputBuffer.getChannelData(0);
+    if(window.__nagiMicLevel)window.__nagiMicLevel(input);
     const ratio = inRate / 16000, outLen = Math.floor(input.length / ratio);
     const pcm = new Int16Array(outLen);
     for (let i = 0; i < outLen; i++) {
-      const v = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
+      const v = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)] * (window.__nagiMicGain?window.__nagiMicGain():1)));
       pcm[i] = v * 0x7fff;
     }
-    adapter.sendAudio(b64(pcm.buffer));
+    if(window.__nagiGate)window.__nagiGate(b64(pcm.buffer));else adapter.sendAudio(b64(pcm.buffer));
   };
   micSource.connect(micNode); micNode.connect(audioCtx.destination);
 }
@@ -892,9 +906,14 @@ function playPcm24(b64data) {
     ch[i] = v / 32768;
   }
   const src = audioCtx.createBufferSource();
-  src.buffer = buf; src.connect(audioCtx.destination);
+  src.buffer = buf; src.playbackRate.value = window.__nagiRate ? window.__nagiRate() : 1; try{src.preservesPitch=false;}catch{}
+  const g=audioCtx.createGain(); g.gain.value=window.__nagiVolume?window.__nagiVolume():1;
+  let head=src;
+  if(window.__nagiEq){const eq=window.__nagiEq(audioCtx);head.connect(eq.input);head=eq.output;}
+  head.connect(g); g.connect(audioCtx.destination);
+  if(window.__nagiReverb&&window.__nagiReverb()>0){const cv=audioCtx.createConvolver();cv.buffer=window.__nagiImpulse(audioCtx);const wet=audioCtx.createGain();wet.gain.value=window.__nagiReverb();head.connect(cv);cv.connect(wet);wet.connect(audioCtx.destination);}
   playAt = Math.max(playAt, audioCtx.currentTime + 0.05);
-  src.start(playAt); playAt += buf.duration;
+  src.start(playAt); playAt += buf.duration / src.playbackRate.value;
   playSources.push(src);
   src.onended = () => { playSources = playSources.filter(s => s !== src); };
 }
@@ -923,7 +942,7 @@ $("stopBtn").onclick = () => {
   cleanupConnection(true);
   setStatus("終了（カメラは表示中）", "");
   addLine("sys", "終了した。カメラは映ったまま。もう一度話す時は開始を押してほしい。");
-  setStartEnabled(true, "開始");
+  setStartEnabled(true, "START");
 };
 $("flipBtn").onclick = async () => {
   if (audioOnlyMode()) { addLine("sys", "音声のみモードではカメラ切替は使えない。チェックを外して開始し直してほしい。"); return; }
@@ -965,6 +984,168 @@ $("audioOnly").onchange = () => {
 };
 // 検証用に道具層だけ公開する（個人情報は含まない）。
 window.__jarvisTools = { TOOL_DEFS, calculateExpr, ToolRuntime, runtime };
+
+// ---- N.A.G.I. UI v1.6 (33RPM/Damplow型) + 声 + データ層 ----
+const VOICES=[["Charon","情報的・落ち着いた"],["Puck","陽気"],["Kore","しっかり"],["Zephyr","明るい"],["Fenrir","興奮気味"],["Leda","若々しい"],["Orus","しっかり"],["Aoede","軽やか"],["Callirrhoe","気楽"],["Autonoe","明るい"],["Enceladus","息づかい"],["Iapetus","明瞭"],["Umbriel","気楽"],["Algieba","滑らか"],["Despina","滑らか"],["Erinome","明瞭"],["Algenib","しゃがれ"],["Rasalgethi","情報的"],["Laomedeia","陽気"],["Achernar","柔らかい"],["Alnilam","しっかり"],["Schedar","安定"],["Gacrux","成熟"],["Pulcherrima","前向き"],["Achird","親しみやすい"],["Zubenelgenubi","カジュアル"],["Vindemiatrix","優しい"],["Sadachbia","活発"],["Sadaltager","博識"],["Sulafat","温かい"]];
+const UI_KEY="jarvis_ui_v2";
+const uiDef={voice:"Charon",rate:1,pitchSemi:0,volume:1,micGain:1,pause:50,backchannel:50,backSize:50,verbosity:50,eqLow:0,eqMid:0,eqHigh:0,reverb:0,intonation:50,emotion:50,calm:50,breath:50,ending:50,endpoint:50,interrupt:50,theme:1,grain:true,fscale:1,retention:"final",dev:false,presetA:null,presetB:null,ab:"A",histSeen:""};
+let ui={...uiDef}; try{ui={...uiDef,...JSON.parse(localStorage.getItem(UI_KEY)||"{}")}}catch{}
+const saveUi=()=>{try{localStorage.setItem(UI_KEY,JSON.stringify(ui))}catch{}};
+window.__nagiRate=()=>ui.rate*Math.pow(2,(ui.pitchSemi||0)/12);
+window.__nagiVolume=()=>ui.volume;
+window.__nagiMicGain=()=>ui.micGain;
+window.__nagiVoiceSettings=()=>({voice:ui.voice,tuning:{pause:ui.pause,backchannel:ui.backchannel,backSize:ui.backSize,verbosity:ui.verbosity,intonation:ui.intonation,emotion:ui.emotion,calm:ui.calm,breath:ui.breath,ending:ui.ending}});
+function applyUi(){document.body.dataset.wtheme=ui.theme;document.body.classList.toggle("grain",!!ui.grain);document.documentElement.style.setProperty("--fscale",ui.fscale);}
+applyUi();
+// tabs
+function showTab(name){document.querySelectorAll(".tabpage").forEach(p=>p.classList.toggle("on",p.id==="tab-"+name));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+ if(name==="memo")renderMemos(); if(name==="settings")renderSettings();}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("setbtn").onclick=()=>showTab("settings");
+// update history / bell
+const HISTORY=[["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
+["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
+["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
+["v1.2","基本プロフィールの記憶を追加、小窓表示を削除。"],
+["v1.1","マイク・カメラ許可の毎回表示を修正、カメラなし選択を追加。"],
+["v1.0","継続利用版。合言葉と通行証自動発行。"]];
+function renderHist(){$("histList").innerHTML=HISTORY.map(h=>'<div class="hist"><b>'+h[0]+'</b><br>'+h[1]+'</div>').join("");
+ const unseen=ui.histSeen===HISTORY[0][0]?0:1;const b=$("bellbdg");b.textContent=unseen;b.style.display=unseen?"block":"none";}
+$("bell").onclick=()=>{renderHist();$("bellpage").classList.add("on");ui.histSeen=HISTORY[0][0];saveUi();setTimeout(renderHist,600);};
+$("bellClose").onclick=()=>$("bellpage").classList.remove("on");
+renderHist();
+// status 4系統
+window.__nagiStatus=(text,cls)=>{
+ $("stConn").textContent=/接続中|再接続/.test(text)?text:(cls==="on"||cls==="talk")?"接続中":text;
+ $("stConv").textContent=cls==="talk"?"話してる":cls==="on"?"聞いてる":/一時停止/.test(text)?"一時停止中":"待機中";
+ const ao=$("audioOnly")&&$("audioOnly").checked;
+ $("stDev").textContent=stream?(ao?"マイクのみ":"マイク・カメラ取得済み"):"マイク・カメラ未取得";
+};
+const _renderJob=renderJob;
+renderJob=function(job){_renderJob(job);$("stWork").textContent=job.label+"："+(JOB_TEXT[job.status]||job.status);};
+runtime.onJob=renderJob;
+// ---- データ層: 確定した会話だけを共通形式で送信待ち領域へ ----
+const sessionId="nagi-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+let seq=0, unsynced=0;
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("jarvis_outbox_v1",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("events",{keyPath:"event_id"});
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function outboxAdd(ev){try{const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction("events","readwrite");tx.objectStore("events").put(ev);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}catch(e){addLine("sys","送信待ち領域へ保存できなかった: "+e.message);}}
+async function outboxCount(){try{const db=await idb();unsynced=await new Promise(res=>{const rq=db.transaction("events").objectStore("events").count();rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(0);});}catch{unsynced=0;}
+ $("dataNote").textContent="Human Voyager接続：未接続。確定した会話は端末内の送信待ち領域に保存され、未同期 "+unsynced+" 件。生音声・映像は保存しない。会話履歴と長期記憶は分離し、無断で記憶にはしない。";
+ const el=$("syncVal");if(el)el.textContent="未接続・未同期 "+unsynced+" 件";return unsynced;}
+window.__nagiTurn=(me,ai)=>{
+ if(ui.retention!=="final")return;
+ const strip=(el,p)=>el?el.textContent.replace(p,"").trim():"";
+ const turns=[["user",strip(me,"君：")],["assistant",strip(ai,"N.A.G.I.：")]];
+ for(const [role,text] of turns){if(!text)continue;seq++;
+  outboxAdd({event_id:sessionId+"-"+seq,session_id:sessionId,sequence:seq,source:"nagi",provider:"gemini-live",type:"transcript.final",role,text,created_at:new Date().toISOString(),retention:ui.retention,sync_status:"pending",schema_version:1}).then(outboxCount);}
+};
+outboxCount();
+// transcript search/copy
+$("trSearch").oninput=e=>{const q=e.target.value;[...logEl.children].forEach(d=>d.style.display=!q||d.textContent.includes(q)?"":"none");};
+$("trCopy").onclick=async()=>{try{await navigator.clipboard.writeText(logEl.innerText);addLine("sys","文字起こしをコピーした。");}catch{addLine("sys","コピーできなかった。");}};
+// memo tab (explicit save; same storage as tool)
+function renderMemos(){const q=($("memoSearch").value||"");const memos=runtime.readMemos();
+ $("memoList").innerHTML=memos.map((m,i)=>({m,i})).filter(x=>!q||x.m.text.includes(q)).reverse().map(x=>
+ '<div class="memoitem"><div></div><div class="meta">'+x.m.savedAt+'</div><div class="row"><button data-copy="'+x.i+'">コピー</button><button data-del="'+x.i+'" class="danger">削除</button></div></div>').join("")||'<div class="card note">メモはまだない。</div>';
+ [...$("memoList").querySelectorAll(".memoitem")].forEach((el,j)=>{const items=memos.map((m,i)=>({m,i})).filter(x=>!q||x.m.text.includes(q)).reverse();el.firstChild.textContent=items[j].m.text;});
+ $("memoList").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const a=runtime.readMemos();a.splice(+b.dataset.del,1);localStorage.setItem("jarvis_stage1_memos_v1",JSON.stringify(a));renderMemos();});
+ $("memoList").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(runtime.readMemos()[+b.dataset.copy].text));}
+$("memoSearch").oninput=renderMemos;
+$("memoAdd").onclick=()=>{try{runtime.saveMemo({text:$("memoInput").value});$("memoInput").value="";renderMemos();}catch(e){addLine("sys",e.message);}};
+// ---- 設定 ----
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setRows(){return [
+ ["voice","声",ui.voice+"（再接続時に反映）"],["tuning","声の調節","速さ "+ui.rate.toFixed(2)+" / 高さ "+(ui.pitchSemi>=0?"+":"")+ui.pitchSemi.toFixed(1)+"半音"],
+ ["camera","カメラ",($("audioOnly")&&$("audioOnly").checked)?"音声のみ":"カメラあり"],
+ ["pass","合言葉",getPassSafe()?"保存済み":"未入力"],["text","文字サイズ",Math.round(ui.fscale*100)+"%"],
+ ["texture","画面の質感","パターン"+ui.theme+(ui.grain?"・粒あり":"・粒なし")],
+ ["sound","サウンド","音量 "+Math.round(ui.volume*100)+"%"],
+ ["data","データ・接続",'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>'],
+ ["about","このアプリについて","v1.6・更新履歴"],["dev","開発者モード",ui.dev?"オン":"オフ"]];}
+function getPassSafe(){try{return localStorage.getItem("jarvis_pass_v1")||""}catch{return""}}
+function renderSettings(){$("setHome").style.display="";$("setSub").classList.remove("on");
+ $("setList").innerHTML=setRows().map(r=>'<button class="setrow" data-set="'+r[0]+'"><span>'+r[1]+'</span><span class="val">'+r[2]+'</span><span class="arr">›</span></button>').join("");
+ $("setList").querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>openSet(b.dataset.set));}
+$("setBack").onclick=renderSettings;
+function slider(key,label,min,max,step,fmt,note){return '<div class="sliderrow"><label><span>'+label+'</span><output id="out-'+key+'">'+fmt(ui[key])+'</output></label>'+
+ '<input type="range" id="sl-'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+ui[key]+'">'+(note?'<div class="note">'+note+'</div>':"")+"</div>";}
+function bindSlider(key,fmt){const el=$("sl-"+key);if(!el)return;el.oninput=()=>{ui[key]=+el.value;$("out-"+key).textContent=fmt(ui[key]);saveUi();applyUi();};}
+function openSet(kind){$("setHome").style.display="none";$("setSub").classList.add("on");const body=$("setSubBody");
+ const titles={voice:"声",tuning:"声の調節",camera:"カメラ",pass:"合言葉",text:"文字サイズ",texture:"画面の質感",sound:"サウンド",data:"データ・接続",about:"このアプリについて",dev:"開発者モード"};
+ $("setSubTitle").textContent=titles[kind]||"設定";
+ if(kind==="voice"){body.innerHTML='<div class="card note">Gemini Liveの声30種。切り替えは次回の接続（再接続）から反映される。今の会話の声は変わらない。</div><div class="voicegrid">'+
+  VOICES.map(v=>'<button data-voice="'+v[0]+'" class="'+(ui.voice===v[0]?"on":"")+'">'+v[0]+'<small>'+v[1]+'</small></button>').join("")+"</div>";
+  body.querySelectorAll("[data-voice]").forEach(b=>b.onclick=()=>{ui.voice=b.dataset.voice;saveUi();openSet("voice");addLine("sys","声を "+ui.voice+" にした。次回の接続から反映される。");});}
+ else if(kind==="tuning"){body.innerHTML=
+  '<div class="setgroup"><div class="secttl" style="margin:0">声そのもの（音声処理・すぐ効く）</div>'+
+  slider("rate","話す速さ",0.6,1.6,0.01,v=>v.toFixed(2)+"倍","再生速度。高さも一緒に動く。")+
+  slider("pitchSemi","声の高さ",-6,6,0.1,v=>(v>=0?"+":"")+v.toFixed(1)+"半音","再生ピッチ。速さと掛け合わさる。")+
+  slider("volume","音量",0,1.5,0.01,v=>Math.round(v*100)+"%","")+
+  slider("eqLow","低音（こもり）",-12,12,0.5,v=>(v>=0?"+":"")+v+"dB","イコライザ。上げるほど太くこもる。")+
+  slider("eqMid","中音（声の芯）",-12,12,0.5,v=>(v>=0?"+":"")+v+"dB","イコライザ。")+
+  slider("eqHigh","高音（明るさ）",-12,12,0.5,v=>(v>=0?"+":"")+v+"dB","イコライザ。上げるほど明るく、下げるほど柔らかい。")+
+  slider("reverb","残響・空間の広さ",0,100,1,v=>v,"生成した残響を混ぜる。上げすぎると聞き取りにくい。")+"</div>"+
+  '<div class="setgroup"><div class="secttl" style="margin:0">話し方（システム指示・次回の接続から、効き方は弱め）</div>'+
+  slider("pause","間合いの長さ",0,100,1,v=>v,"文と文の間、返答までの待ち。")+
+  slider("backchannel","相づちの頻度",0,100,1,v=>v,"")+
+  slider("backSize","相づちの大きさ",0,100,1,v=>v,"小さいほど短く控えめ。")+
+  slider("verbosity","返答の長さ",0,100,1,v=>v,"")+
+  slider("intonation","抑揚の強さ",0,100,1,v=>v,"")+
+  slider("emotion","感情の強さ",0,100,1,v=>v,"")+
+  slider("calm","落ち着き",0,100,1,v=>v,"上げるほど静かでゆっくりした口調。")+
+  slider("breath","息継ぎの多さ",0,100,1,v=>v,"")+
+  slider("ending","語尾の伸ばし",0,100,1,v=>v,"")+"</div>"+
+  '<div class="setgroup"><div class="secttl" style="margin:0">聞き取り（端末側・すぐ効く）</div>'+
+  slider("micGain","マイク感度",0.3,2.5,0.01,v=>v.toFixed(2)+"倍","")+
+  slider("endpoint","言い終わりの待ち",0,100,1,v=>v,"大きいほど、話し終わってから送るまでの余白が長い。考え中の沈黙を拾いにくくする代わりに返答は遅れる。")+
+  slider("interrupt","割り込みの感度",0,100,1,v=>v,"会話中に君の声を検知したら再生を止める感度。")+"</div>"+
+  '<div class="card"><div class="row"><button id="presetSave">プリセット保存</button><button id="abA" class="'+(ui.ab==="A"?"on":"")+'">A</button><button id="abB" class="'+(ui.ab==="B"?"on":"")+'">B</button><button id="tuneReset">リセット</button></div>'+
+  '<div class="note">A/Bは比較用の2枠。押すとその枠の値が今の調節になる。数値は端末内に保存され、次回起動時も保持される。</div><div id="presetList"></div></div>';
+  const fmt2=v=>v.toFixed(2)+"倍", fmtDb=v=>(v>=0?"+":"")+v+"dB", fmtN=v=>v;
+  bindSlider("rate",fmt2);bindSlider("pitchSemi",v=>(v>=0?"+":"")+v.toFixed(1)+"半音");
+  bindSlider("volume",v=>Math.round(v*100)+"%");bindSlider("micGain",fmt2);
+  ["eqLow","eqMid","eqHigh"].forEach(k=>bindSlider(k,fmtDb));
+  ["reverb","pause","backchannel","backSize","verbosity","intonation","emotion","calm","breath","ending","endpoint","interrupt"].forEach(k=>bindSlider(k,fmtN));
+  const KEYS=["rate","pitchSemi","volume","micGain","eqLow","eqMid","eqHigh","reverb","pause","backchannel","backSize","verbosity","intonation","emotion","calm","breath","ending","endpoint","interrupt","voice"];
+  const snap=()=>Object.fromEntries(KEYS.map(k=>[k,ui[k]]));
+  const applySnap=s=>{if(!s)return;Object.assign(ui,s);saveUi();openSet("tuning");};
+  $("tuneReset").onclick=()=>{KEYS.forEach(k=>ui[k]=uiDef[k]);saveUi();openSet("tuning");};
+  $("abA").onclick=()=>{ui["preset"+ui.ab]=snap();ui.ab="A";saveUi();applySnap(ui.presetA);};
+  $("abB").onclick=()=>{ui["preset"+ui.ab]=snap();ui.ab="B";saveUi();applySnap(ui.presetB);};
+  const presets=()=>{try{return JSON.parse(localStorage.getItem("jarvis_voice_presets_v1")||"[]")}catch{return[]}};
+  const renderPresets=()=>{$("presetList").innerHTML=presets().map((p,i)=>'<div class="row"><button data-p="'+i+'">'+esc(p.name)+'</button><button data-pd="'+i+'" class="danger">削除</button></div>').join("");
+   $("presetList").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>applySnap(presets()[+b.dataset.p].values));
+   $("presetList").querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{const a=presets();a.splice(+b.dataset.pd,1);localStorage.setItem("jarvis_voice_presets_v1",JSON.stringify(a));renderPresets();});};
+  renderPresets();
+  $("presetSave").onclick=()=>{const name=prompt("プリセット名");if(!name)return;const a=presets();a.push({name,values:snap()});localStorage.setItem("jarvis_voice_presets_v1",JSON.stringify(a));renderPresets();};}
+ else if(kind==="camera"){body.innerHTML='<div class="card note">カメラなしは音声のみで、カメラ許可を聞かれない。Talkタブの選択と同じもの。</div><div id="camSlot"></div>';
+  const ao=$("audioOnly");if(ao)$("camSlot").appendChild(ao.closest(".row")||ao);}
+ else if(kind==="pass"){body.innerHTML='<div class="card note">合言葉はこの端末の中だけに保存される。変更は下のパネルから。</div><div id="passSlot2"></div>';
+  const pp=$("passPanel");if(pp){$("passSlot2").appendChild(pp);pp.classList.add("show");}}
+ else if(kind==="text"){body.innerHTML='<div class="setgroup">'+slider("fscale","文字サイズ",0.85,1.3,0.01,v=>Math.round(v*100)+"%","入力欄は16px以上を維持する。")+"</div>";bindSlider("fscale",v=>Math.round(v*100)+"%");}
+ else if(kind==="texture"){body.innerHTML='<div class="voicegrid">'+[1,2,3,4,5,6].map(n=>'<button data-theme="'+n+'" class="'+(ui.theme===n?"on":"")+'">パターン'+n+"</button>").join("")+
+  '</div><div class="row"><button id="grainBtn" class="'+(ui.grain?"on":"")+'">粒の質感 '+(ui.grain?"オン":"オフ")+"</button></div>";
+  body.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{ui.theme=+b.dataset.theme;saveUi();applyUi();openSet("texture");});
+  $("grainBtn").onclick=()=>{ui.grain=!ui.grain;saveUi();applyUi();openSet("texture");};}
+ else if(kind==="sound"){body.innerHTML='<div class="setgroup">'+slider("volume","音量",0,1.5,0.01,v=>Math.round(v*100)+"%","N.A.G.I.の声の音量。端末の音楽は止めない。")+"</div>";bindSlider("volume",v=>Math.round(v*100)+"%");}
+ else if(kind==="data"){body.innerHTML='<div class="card note">Human Voyager接続：<b>未接続</b>（連携経路は未成立）。<br>未同期：<b id="syncVal2">'+unsynced+' 件</b><br>確定した会話だけを共通形式で端末内の送信待ち領域に保存する。途中文字起こし、生音声、映像は保存しない。会話履歴と長期記憶は分離し、無断で記憶にはしない。</div>'+
+  '<div class="setgroup"><button class="setrow" id="retFinal"><span>保存範囲：確定した会話を保存</span><span class="val">'+(ui.retention==="final"?"選択中":"")+'</span></button>'+
+  '<button class="setrow" id="retNone"><span>保存範囲：保存しない</span><span class="val">'+(ui.retention==="none"?"選択中":"")+'</span></button></div>'+
+  '<div class="card note" id="capNote">容量を確認中…</div>';
+  $("retFinal").onclick=()=>{ui.retention="final";saveUi();openSet("data");};
+  $("retNone").onclick=()=>{ui.retention="none";saveUi();openSet("data");};
+  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
+  outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
+ else if(kind==="about"){body.innerHTML='<div class="card note">N.A.G.I. v1.6（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。</div>'+HISTORY.map(h=>'<div class="hist"><b>'+h[0]+'</b><br>'+h[1]+"</div>").join("");}
+ else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div><div id="devSlot"></div>';
+  const dl=$("devlog");if(dl&&ui.dev)$("devSlot").appendChild(dl);
+  $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();openSet("dev");};}
+}
+renderSettings();
+
 </script>
 </body>
 </html>
