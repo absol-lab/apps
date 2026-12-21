@@ -1,0 +1,1697 @@
+{
+ "fields": [
+  {
+   "desc": "考える・書く・話す頭脳そのもの",
+   "id": "llm",
+   "label": "言語AI"
+  },
+  {
+   "desc": "絵を作る・直す",
+   "id": "image",
+   "label": "画像AI"
+  },
+  {
+   "desc": "映像と音を作る",
+   "id": "video",
+   "label": "動画AI"
+  },
+  {
+   "id": "anim",
+   "label": "アニメーションAI",
+   "desc": "キャラを動かす・演技を移す"
+  },
+  {
+   "desc": "聞く・喋る・会話する",
+   "id": "voice",
+   "label": "音声AI"
+  },
+  {
+   "desc": "曲を作る",
+   "id": "music",
+   "label": "音楽AI"
+  },
+  {
+   "desc": "立体・人体を作る",
+   "id": "3d",
+   "label": "3DAI"
+  },
+  {
+   "desc": "自分で作業を進める",
+   "id": "agent",
+   "label": "コード・エージェント"
+  },
+  {
+   "desc": "重みを落として自分の機械で動かす",
+   "id": "open",
+   "label": "オープン・ローカル"
+  }
+ ],
+ "models": [
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2018-06",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-1",
+   "s": "研究発表のみ",
+   "w": "最初のGPT。文章の続きを予測する形の始まり"
+  },
+  {
+   "a": [
+    "local"
+   ],
+   "d": "2019-02",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-2",
+   "s": "重み公開済み",
+   "w": "文章生成が急に上手くなり、悪用懸念で段階公開になった"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2020-06",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-3",
+   "s": "APIは終了",
+   "w": "例を見せるだけで仕事をこなす（few-shot）ことが分かった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2022-11-30",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "ChatGPT（GPT-3.5）",
+   "s": "後継が無料枠で使える",
+   "w": "無料の会話AI。2か月で月間1億人規模に広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-03-14",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-4",
+   "s": "ChatGPT有料枠",
+   "w": "画像入力と推論が跳ね上がり、当時の基準になった"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-03-14",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 1",
+   "s": "後継へ移行",
+   "w": "憲法AIで育てた最初のClaude。GPT-4と同日発表"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-12-06",
+   "f": "llm",
+   "m": "Google DeepMind",
+   "n": "Gemini 1.0",
+   "s": "後継へ移行",
+   "w": "最初から文章・画像・音を一緒に扱う設計"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-03-04",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 3",
+   "s": "無料枠は後継Sonnet系",
+   "w": "Opus/Sonnet/Haikuの3段階。GPT-4超えを公表"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-05-13",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-4o",
+   "s": "無料枠で後継が使える",
+   "w": "文章・画像・音声を1つのモデルで。無料開放が進んだ"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-09-12",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "o1 preview",
+   "s": "推論は今の主力に統合",
+   "w": "答える前に長く考える推論モデル"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "llm",
+   "m": "DeepSeek",
+   "n": "DeepSeek-R1",
+   "s": "重み公開・API安価",
+   "w": "推論モデルをオープン公開し、安く作れることを示した"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-02-24",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 3.7 Sonnet",
+   "s": "有料枠",
+   "w": "考える/考えないを切り替える混成型。Claude Code同時開始"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-03-25",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 2.5",
+   "s": "無料枠あり",
+   "w": "推論と長文脈で首位争いに戻った"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-05-22",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 4",
+   "s": "有料枠",
+   "w": "長時間の自律作業（エージェント）向けに寄せた"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08-07",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-5",
+   "s": "無料枠あり・上限あり",
+   "w": "考える機能を内蔵した1つのシステムに統合"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-11-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 3",
+   "s": "無料枠あり",
+   "w": "推論・コード・エージェントで再び首位級"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04-16",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Opus 4.7",
+   "s": "有料枠",
+   "w": "Opus 4.6から6週間で更新。更新速度自体が加速"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04",
+   "f": "llm",
+   "m": "Meta",
+   "n": "Muse Spark",
+   "s": "このアプリの頭脳系",
+   "w": "Llamaの後継としてMetaがMuse系へ移行"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-06-09",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Fable 5 / Mythos 5",
+   "s": "有料枠・利用枠に上限",
+   "w": "Fableという最上位区分が登場"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-07",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-5.6",
+   "s": "有料枠",
+   "w": "GPT-6直前の世代"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-04",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6 Astra",
+   "s": "Plus以上",
+   "w": "GPT-6世代の開始。Astraが最上位の名前になった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-22",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Opus 5.5",
+   "s": "有料枠",
+   "w": "日常の重い作業の推奨枠。API $4/$20（約640円/約3,200円）/100万トークン"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-28",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Sonnet 5.5",
+   "s": "有料枠",
+   "w": "速さと知能の釣り合い枠。100万トークン文脈"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-09",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Fable 5.2",
+   "s": "有料枠・上限あり。しょうもないことで使わない約束の対象",
+   "w": "独立指標で首位（65）。難しい長期作業向け最上位"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-10",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Carbon",
+   "s": "Google AI Ultra",
+   "w": "Google最強枠。科学・工学・エージェント向け"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-11-17",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6.2 Astra / Sol",
+   "s": "Plus以上。24日で次が出た",
+   "w": "Astra最上位とSol日常枠の対"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Neon",
+   "s": "Google AI Pro/Ultra",
+   "w": "性能・速さ・料金の釣り合い枠。独立指標62"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-11-12",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Hydrogen",
+   "s": "無料枠あり",
+   "w": "速い日常枠。無料の人にも自動選択で回ることがある"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-11",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6.3 Astra",
+   "s": "ChatGPT Plus課金済みだが2026-12-20確認時点で選択肢に出ていなかった",
+   "w": "音声と動画をそのまま理解。持続モードで最大24時間作業。独立指標64",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini Helium",
+   "s": "Gemini無料枠・API無料枠で試せる",
+   "w": "Hydrogen級の性能で出力トークン40%以上削減。無料枠あり"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2021-01",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E / CLIP",
+   "s": "研究発表",
+   "w": "文章から絵を作る考え方が表に出た"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2022-04",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E 2",
+   "s": "2026-05にAPI終了",
+   "w": "一文から写真級の絵"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2022-07",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney（公開β）",
+   "s": "有料のみ",
+   "w": "Discordで誰でもAI絵を作れるようになった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2022-08-22",
+   "f": "image",
+   "m": "Stability AIほか",
+   "n": "Stable Diffusion",
+   "s": "ローカル可・Kaggleでも可",
+   "w": "重み無料公開。家庭用GPUで動く絵生成が広がった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-07",
+   "f": "image",
+   "m": "Stability AI",
+   "n": "SDXL",
+   "s": "ローカル可",
+   "w": "1024px標準のオープン絵モデル"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-09",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E 3",
+   "s": "2026-05にAPI終了",
+   "w": "指示の聞き分けが大幅改善。ChatGPT内蔵"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-12",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney v6",
+   "s": "有料のみ",
+   "w": "画質の大きな跳躍"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-08-01",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX.1",
+   "s": "SchnellはApache 2.0",
+   "w": "Stable Diffusion元チーム。文字と手が上手いオープン系"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-10-22",
+   "f": "image",
+   "m": "Stability AI",
+   "n": "Stable Diffusion 3.5",
+   "s": "ローカル可",
+   "w": "オープン系の主力だったが以後新版なし"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-03",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "GPT-4o画像生成 / GPT Image 1",
+   "s": "ChatGPT有料枠",
+   "w": "会話モデルの中で絵を作り直せるようになった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-04",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney V7",
+   "s": "有料のみ",
+   "w": "作風の統一と参照が強化"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana",
+   "s": "Gemini無料枠",
+   "w": "会話で直しながら顔を保つ編集が広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-11",
+   "f": "image",
+   "m": "Google / Black Forest Labs",
+   "n": "Nano Banana Pro / FLUX.2",
+   "s": "有料枠中心",
+   "w": "4K・文字・複数参照"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-02-26",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana 2",
+   "s": "Gemini枠",
+   "w": "文字描画と翻訳、14対象まで一貫性"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04",
+   "f": "image",
+   "m": "Midjourney / OpenAI",
+   "n": "Midjourney V8.1 / GPT Image 2",
+   "s": "有料枠",
+   "w": "高速化と最大3840px"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-07-24",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney V8.2",
+   "s": "有料のみ",
+   "w": "参照系を1つの編集モデルに統合"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-10-15",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX 3 Image Klein",
+   "s": "Kaggle GPUで試せる見込み",
+   "w": "RTX 3090で動くオープン版。参照10枚・4K"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "GPT Image 2.6 Sunburst / Flare",
+   "s": "API約$0.21/枚（約34円）",
+   "w": "盲検評価で首位。参照16枚・透明背景・SVG",
+   "top": true
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "image",
+   "m": "ByteDance",
+   "n": "Seedream 5.5",
+   "s": "有料API",
+   "w": "絵を最大99層に分けて編集できる"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-03",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX 3.1 Image",
+   "s": "有料API",
+   "w": "最先端はAPIの向こう側、という形が固まった"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-08",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana 3",
+   "s": "Geminiアプリで無料（18歳以上）",
+   "w": "1対象ずつ直す精度。8K拡大・透明背景・レイヤー"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "image",
+   "m": "Meta",
+   "n": "Muse Image 2",
+   "s": "Muse内部で使える",
+   "w": "盲検で上位10位内。速い万能型"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2022-09",
+   "f": "video",
+   "m": "Meta / Google",
+   "n": "Make-A-Video / Imagen Video",
+   "s": "非公開",
+   "w": "文章から数秒の無音映像。研究段階"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-03",
+   "f": "video",
+   "m": "Runway",
+   "n": "Runway Gen-2",
+   "s": "後継へ移行",
+   "w": "一般が使える最初の文章→動画"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2024-02",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora（プレビュー）",
+   "s": "2026年に終了",
+   "w": "1分級の映像で期待値を一変させた。公開は10か月後"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-06",
+   "f": "video",
+   "m": "Kuaishou / Luma",
+   "n": "Kling / Luma Dream Machine",
+   "s": "無料枠あり",
+   "w": "一般利用でSora級に近づいた"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2024-12-09",
+   "f": "video",
+   "m": "OpenAI / Google",
+   "n": "Sora Turbo / Veo 2",
+   "s": "Soraは終了済み",
+   "w": "Sora一般公開。1080p・20秒"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-05-20",
+   "f": "video",
+   "m": "Google DeepMind",
+   "n": "Veo 3",
+   "s": "当初Ultra月$249.99（約40,000円）",
+   "w": "台詞・効果音・環境音まで一緒に生成。無音映像が古くなった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-07",
+   "f": "video",
+   "m": "Alibaba",
+   "n": "Wan 2.2",
+   "s": "Kaggle GPUで試せる見込み",
+   "w": "Apache 2.0公開。5B版は家庭用GPUで720p"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2025-09-30",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora 2",
+   "s": "2026-04-26終了",
+   "w": "同期した台詞と物理。同名の投稿アプリも開始"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-10-15",
+   "f": "video",
+   "m": "Google",
+   "n": "Veo 3.1",
+   "s": "有料枠",
+   "w": "音と物語の制御を強化。参照画像3枚"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-12-01",
+   "f": "video",
+   "m": "Runway",
+   "n": "Runway Gen-4.5",
+   "s": "有料枠",
+   "w": "重さ・勢いなど物理らしい動きで首位を主張"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-02",
+   "f": "video",
+   "m": "Kuaishou / ByteDance",
+   "n": "Kling 3.0 / Seedance 2.0",
+   "s": "有料枠中心",
+   "w": "15秒・多言語の音・複数カット"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2026-03-24",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora終了発表",
+   "s": "APIも2026-09-24終了",
+   "w": "最先端でも製品は消える、という転換点"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-05-19",
+   "f": "video",
+   "m": "Google",
+   "n": "Gemini Omni Flash",
+   "s": "有料枠",
+   "w": "文章・画像・音・動画を入れて会話で直す編集型"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-07-31",
+   "f": "video",
+   "m": "ByteDance",
+   "n": "Seedance 2.5",
+   "s": "有料API",
+   "w": "30秒を一気に。参照は画像30・動画10・音10"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-10-15",
+   "f": "video",
+   "m": "Kuaishou",
+   "n": "Kling 4.0",
+   "s": "有料枠",
+   "w": "30秒・4K・HDR"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "video",
+   "m": "Google",
+   "n": "Gemini Omni 1.2 Flash",
+   "s": "有料枠",
+   "w": "15秒、全部作り直さず会話で直せる"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "video",
+   "m": "Kuaishou",
+   "n": "Kling 4.5 Preview",
+   "s": "プレビュー",
+   "w": "最大45秒"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "video",
+   "m": "Meta",
+   "n": "Muse Video 2",
+   "s": "Muse内部で使える。API換算$0.08/秒（約13円）",
+   "w": "盲検で首位。30秒・720p・音付き。参照画像20枚",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2022-09",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "Whisper",
+   "s": "ローカル可。faster-whisper導入済み",
+   "w": "文字起こしのオープン標準になった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2023",
+   "f": "voice",
+   "m": "ElevenLabs",
+   "n": "ElevenLabs 音声クローン",
+   "s": "無料枠あり",
+   "w": "短い録音から声を複製する形が広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-05",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "GPT-4o 音声",
+   "s": "後継へ移行",
+   "w": "聞いて話すを1モデルで"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025",
+   "f": "voice",
+   "m": "Google / OpenAI",
+   "n": "Gemini Live / GPT-Live系",
+   "s": "無料枠あり",
+   "w": "割り込みできる全二重の会話へ"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "voice",
+   "m": "ElevenLabs",
+   "n": "Eleven v4",
+   "s": "無料枠あり",
+   "w": "90言語以上、10秒録音でクローン"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "voice",
+   "m": "Cartesia",
+   "n": "Cartesia Sonic",
+   "s": "有料API",
+   "w": "最初の音まで約40ms。速さの最先端"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-12",
+   "f": "voice",
+   "m": "逆瀬川",
+   "n": "chibi-tts / chibi-yomi",
+   "s": "導入・採用済み（Damplow v7.450）",
+   "w": "合計約10MBでブラウザ内日本語合成。Apache 2.0"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-02",
+   "f": "voice",
+   "m": "Google",
+   "n": "Gemini 4 Live",
+   "s": "無料提供あり",
+   "w": "話し始めまで0.39秒。前世代より3倍以上速い"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-12-10",
+   "f": "voice",
+   "m": "Google",
+   "n": "Gemini Transcribe 1",
+   "s": "有料API・安価",
+   "w": "8時間録音の文字起こし。約$0.19/時（約30円）"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-12-17",
+   "f": "voice",
+   "m": "Anthropic",
+   "n": "Claude Quick Write",
+   "s": "Free含む全プラン（ベータ）",
+   "w": "どのアプリでも音声入力→整えた文章"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "GPT-Live-1.2",
+   "s": "Plus/Pro。APIは映像付き約11円/分。課金判断は保留中",
+   "w": "カメラ映像を見ながら全二重会話。相づちと割り込みが自然",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023",
+   "f": "music",
+   "m": "Meta",
+   "n": "MusicGen",
+   "s": "重み公開",
+   "w": "文章から音楽のオープン研究モデル"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-04",
+   "f": "music",
+   "m": "Udio",
+   "n": "Udio",
+   "s": "和解後にダウンロード停止",
+   "w": "歌もの生成の競争が始まった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v4",
+   "s": "無料枠あり",
+   "w": "歌詞付きの曲を丸ごと作る形が定着"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08-05",
+   "f": "music",
+   "m": "ElevenLabs",
+   "n": "Eleven Music",
+   "s": "無料枠あり",
+   "w": "ライセンス契約付きで商用しやすい音楽生成"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-02-18",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 3",
+   "s": "無料枠あり",
+   "w": "Geminiアプリで30秒曲"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-05",
+   "f": "music",
+   "m": "Stability AI",
+   "n": "Stable Audio 3",
+   "s": "ローカル可",
+   "w": "オープン重みの音楽生成"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026",
+   "f": "music",
+   "m": "ACE Studio系",
+   "n": "ACE-Step 1.5",
+   "s": "自分の機械で無料",
+   "w": "MIT公開。50言語以上の歌詞、最大10分"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-09-09",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v6",
+   "s": "無料はv6-mini。Pro月$10（約1,600円）",
+   "w": "ライセンス学習へ移行。旧モデルは全廃。盲検で首位級"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-09-11",
+   "f": "music",
+   "m": "ElevenLabs",
+   "n": "Eleven Music v2.5",
+   "s": "無料枠あり",
+   "w": "3秒〜5分、日本語含む歌唱"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 3.5",
+   "s": "Gemini無料枠",
+   "w": "Geminiで約3分。API約$0.08/曲（約13円）"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v6.1",
+   "s": "有料枠",
+   "w": "こもった音の改善、歌詞の発音と長尺の一貫性"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-15",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 4",
+   "s": "Gemini生成系課金判断に含まれる",
+   "w": "最大5分、部分ごとに繰り返し直せる。API $0.10/回（約16円）",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-02",
+   "f": "3d",
+   "m": "VAST / Stability AI",
+   "n": "TripoSR",
+   "s": "Kaggleで試せる",
+   "w": "MIT公開。約6GBで画像→3D"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-12",
+   "f": "3d",
+   "m": "Microsoft",
+   "n": "TRELLIS",
+   "s": "Kaggle T4で試せる見込み",
+   "w": "MIT公開。画像1枚から質感付き3D。16GB級"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 2.0",
+   "s": "地域条件あり",
+   "w": "形6GB・質感16GB級のオープン系"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-03",
+   "f": "3d",
+   "m": "VAST",
+   "n": "TripoSG",
+   "s": "ローカル可",
+   "w": "1.5B・MIT。8GB級"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-06",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 2.1",
+   "s": "質感込みは重い",
+   "w": "オープン系の最新版のまま止まっている"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-11",
+   "f": "3d",
+   "m": "Meta",
+   "n": "SAM 3D Body / Objects",
+   "s": "申請承認済み・Kaggleで実働済み",
+   "w": "写真1枚から全身の形・骨格・表情数値。人体復元の本命"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025",
+   "f": "3d",
+   "m": "Microsoft",
+   "n": "TRELLIS.2",
+   "s": "Kaggle T4×2で要検証",
+   "w": "4B・MIT。PBR質感のGLB。公式24GB級"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-01",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 3.1",
+   "s": "Web無料生成あり",
+   "w": "最大8視点。ここから先は非公開API"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Meshy",
+   "n": "Meshy 7.1",
+   "s": "月100クレジット無料",
+   "w": "PBR質感と軽いメッシュの釣り合い"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Hyper3D",
+   "n": "Rodin Gen-2.5",
+   "s": "Creator月$30（約4,800円）",
+   "w": "高ポリ四角面、部品分割、8K質感"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Tripo AI",
+   "n": "Tripo H3.1",
+   "s": "有料枠",
+   "w": "速く綺麗なPBRメッシュ。費用対効果枠"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 3.6",
+   "s": "有料API",
+   "w": "最大200万面・4K質感。細部の最先端だが重い",
+   "top": true
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2021",
+   "f": "agent",
+   "m": "GitHub / OpenAI",
+   "n": "GitHub Copilot",
+   "s": "月$10（約1,600円）から",
+   "w": "コード補完AIの始まり"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024",
+   "f": "agent",
+   "m": "Anthropic / Cursor",
+   "n": "Claude 3.5 Sonnet + Cursor",
+   "s": "Cursorは後にGrok Buildへ改名",
+   "w": "AI前提の編集画面という形が定着"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-02-24",
+   "f": "agent",
+   "m": "Anthropic",
+   "n": "Claude Code",
+   "s": "Claude Pro月$20（約3,200円）含む",
+   "w": "ターミナルで自分で作業を進める型"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Codex",
+   "s": "Plus課金済みで使える",
+   "w": "ChatGPT全プランに含まれるコード担当"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-06-18",
+   "f": "agent",
+   "m": "Google",
+   "n": "Antigravity CLI",
+   "s": "無料枠あり",
+   "w": "Gemini CLIの無料個人利用が移行"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-17",
+   "f": "agent",
+   "m": "GitHub",
+   "n": "Copilot Fusion",
+   "s": "月$10（約1,600円）から",
+   "w": "複数モデルを振り分ける方式。Terminal-Bench 4.1で71.2%首位",
+   "top": true
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-11-30",
+   "f": "agent",
+   "m": "SpaceX / xAI",
+   "n": "Grok Build（旧Cursor）",
+   "s": "有料枠",
+   "w": "Cursor買収後に改名"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-10",
+   "f": "agent",
+   "m": "Anthropic",
+   "n": "Claude Duet",
+   "s": "Pro以上・追加料金なし",
+   "w": "メール・予定・文書を見て指示前に作業開始。150か国以上"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-11",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Codex + GPT-6.3 Astra",
+   "s": "Plus課金済み。選択肢表示は要再確認",
+   "w": "持続モードで数時間作業。Terminal-Bench 68.2%"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Skydive",
+   "s": "Pro/Business Premium・Macのみ。君のMacは画面破損で対象外",
+   "w": "声で頼むとMac画面を見て操作する"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "agent",
+   "m": "Google",
+   "n": "Gemini computer use（無料開放）",
+   "s": "無料・英語・段階提供",
+   "w": "Mac操作を無料ユーザーへ。日本含む段階提供"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-02-24",
+   "f": "open",
+   "m": "Meta",
+   "n": "LLaMA 1",
+   "s": "歴史枠",
+   "w": "研究用重みが漏れてオープン生態系の種になった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-07-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 2",
+   "s": "ローカル可",
+   "w": "商用可のオープン重みが本格化"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-04-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 3",
+   "s": "ローカル可",
+   "w": "広く使われたオープン主力"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-07-23",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 3.1 405B",
+   "s": "大型機材が要る",
+   "w": "GPT-4級の最初のオープンモデル"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "open",
+   "m": "DeepSeek",
+   "n": "DeepSeek-R1",
+   "s": "蒸留版はローカル可",
+   "w": "推論のオープン化で価格競争が激化"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-04-05",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 4 Scout / Maverick",
+   "s": "ローカル可（大型）",
+   "w": "Llama最後の世代。以後Muse系へ"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-08",
+   "f": "open",
+   "m": "OpenAI",
+   "n": "gpt-oss",
+   "s": "Apache 2.0",
+   "w": "OpenAIが再び重みを公開"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-08",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Glimmer 30B",
+   "s": "君の環境（GPUなし）では不可・Kaggle可",
+   "w": "Apache 2.0。24〜32GB機で動くローカル担当"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-10",
+   "f": "open",
+   "m": "Moonshot AI",
+   "n": "Kimi K3.1 Pro",
+   "s": "自前実行は現実的でない・API利用",
+   "w": "2.8T。オープン最強（独立指標47）だが複数GPU級",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-10",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Spark Open",
+   "s": "大型機材が要る",
+   "w": "816B。条件付きライセンス"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-12-03",
+   "f": "open",
+   "m": "Alibaba",
+   "n": "Qwen4-35B-A3B",
+   "s": "32GB級。Kaggleで試せる見込み",
+   "w": "Apache 2.0。35B中3Bだけ動く。100万トークン文脈"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-12-17",
+   "f": "open",
+   "m": "Mistral AI",
+   "n": "Mistral 5 Nano / Flash",
+   "s": "APIも安価",
+   "w": "安いオープン重み（プレビュー）"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Glimmer 1.5",
+   "s": "Apache 2.0。Kaggleで試せる見込み",
+   "w": "約30B。消費者GPU1枚で動く。知識面は弱い"
+  },
+  {
+   "f": "anim",
+   "d": "2023-07",
+   "n": "AnimateDiff",
+   "m": "研究チーム（ICLR 2024）",
+   "w": "Stable Diffusionに動きの部品を差し込み、自分の画風・キャラのまま動かせるようにした",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "8GB級GPUで可。Kaggleで試せる"
+  },
+  {
+   "f": "anim",
+   "d": "2024-10",
+   "n": "Runway Act-One",
+   "m": "Runway",
+   "w": "自分の顔の演技をキャラへ移す形が一般化",
+   "a": [
+    "paid"
+   ],
+   "s": "有料枠"
+  },
+  {
+   "f": "anim",
+   "d": "2025-09",
+   "n": "Wan2.2-Animate-14B",
+   "m": "Alibaba",
+   "w": "骨格の動きと顔の微表情を移し、キャラ差し替えまで。Apache 2.0",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "Kaggle GPUで試せる見込み"
+  },
+  {
+   "f": "anim",
+   "d": "2025-11",
+   "n": "SAM 3D Body",
+   "m": "Meta",
+   "w": "普通の動画から全身の骨格・関節回転を取り出す。モーキャプの置き換え",
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "s": "承認済み・Kaggleで実働済み。Damplowで使用中",
+   "top": true
+  },
+  {
+   "f": "anim",
+   "d": "2026",
+   "n": "LTX-2.5",
+   "m": "Lightricks",
+   "w": "音と映像を同期生成するオープン系。AnimateDiffの後継候補",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "重み公開"
+  },
+  {
+   "f": "anim",
+   "d": "2026-12-16",
+   "n": "Muse Video 2",
+   "m": "Meta",
+   "w": "参照画像20枚でキャラを保ち30秒。アニメーション用途でも最先端級",
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "s": "Muse内部で使える"
+  }
+ ],
+ "note": "日付は発表日（月までしか確認できないものは月表記）。価格・無料枠は2026-12-21確認時点の二次情報含む。公式発表での再照合は更新予定。",
+ "sources": [
+  {
+   "t": "2026年12月 AI最新モデルまとめ（CATORCE）",
+   "u": "https://catorce.jp/st/knowledge-ai-models-2026-12"
+  },
+  {
+   "t": "ChatGPT・Gemini・Claude最新モデル早見表 2026年12月版",
+   "u": "https://note.com/ai_newskunn/n/nb4d758adb15c"
+  },
+  {
+   "t": "AI Releases Tracker Dec 2026（Vi.ki）",
+   "u": "https://ai.vi.ki/releases"
+  },
+  {
+   "t": "AI Models December 2026（Entagl）",
+   "u": "https://www.entagl.com/blog/ai-models-december-2026-gpt-6-3-claude-fable-gemini-neon"
+  },
+  {
+   "t": "AI Model Release Timeline 2022-2026（AI Wiki）",
+   "u": "https://aiwiki.ai/wiki/ai_model_release_timeline"
+  },
+  {
+   "t": "Every AI model in order（Apple Scoop）",
+   "u": "https://applescoop.org/story/every-ai-model-in-order-gpt-claude-gemini-llama-release-dates"
+  },
+  {
+   "t": "AI Model Leaderboard Dec 2026（ManyMotions）",
+   "u": "https://www.manymotions.com/blog/ai-model-leaderboard"
+  },
+  {
+   "t": "Best AI models right now Dec 2026（AfterPrompt）",
+   "u": "http://afterpromptapp.com/blog/best-ai-models-right-now"
+  },
+  {
+   "t": "AI video 2024-2026: Sora, Veo, Runway, Kling",
+   "u": "https://logicielmac.fr/en/news/ai-generated-video-sora-veo-runway-kling-2024-2026"
+  },
+  {
+   "t": "Best AI Music and Voice Generators 2026",
+   "u": "https://techietory.com/best-ai-music-voice-generators-2026/"
+  },
+  {
+   "t": "Best AI Music Generator 2026（Orange）",
+   "u": "https://orange.reviews/ai-tools/best-ai-music-generator/"
+  },
+  {
+   "t": "Best AI 3D Model Generators（Malox）",
+   "u": "https://malox3d.com/blog/best-ai-3d-model-generators"
+  },
+  {
+   "t": "Best open source 3D AI for 2027（Vi3W）",
+   "u": "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+  },
+  {
+   "t": "Best AI Coding Agents December 2026",
+   "u": "https://vnunetblogs.com/compare/best-ai-coding-agents-december-2026-compared/"
+  },
+  {
+   "t": "Best Open Source LLMs in 2026（TensorFeed）",
+   "u": "https://www.tensorfeed.ai/best-open-source-llms"
+  },
+  {
+   "t": "Text-to-Image Models（AI Wiki）",
+   "u": "https://aiwiki.ai/wiki/text-to-image_models"
+  },
+  {
+   "t": "Abandoned Open Source AI Projects: 2026 Alternatives（アニメーション）",
+   "u": "https://builderai.tools/blog/abandoned-ai-projects-2026-what-to-use-instead"
+  }
+ ],
+ "updated": "2026-12-21",
+ "app": {
+  "name": "モデルタイムライン",
+  "icon": "ジャービス（アークリアクター風の光る輪）",
+  "future": [
+   "このアプリの中にジャービスを入れる（音声で聞くと最先端を答え、年表を一緒に辿る）。今回は未実装",
+   "新モデルが出たら自動でカード追加（更新の仕組みは未決定）",
+   "2026年のモデル情報を公式発表で再照合する（現在は二次情報中心）",
+   "各モデルに公式リンクと実例（画像・動画・音声）を付ける"
+  ]
+ }
+}
