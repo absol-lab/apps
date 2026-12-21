@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glimmer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../ai-timeline/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#140f0b">
+<style>
+  *{box-sizing:border-box;-webkit-touch-callout:none}
+  html,body{height:100%}
+  body{margin:0;background:#140f0b;color:#e8dcc8;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;display:flex;flex-direction:column}
+  header{padding:16px 20px 10px;border-bottom:1px solid #3a2c1c;display:flex;align-items:baseline;gap:12px}
+  h1{font-size:24px;margin:0;font-weight:600;letter-spacing:.08em}
+  .sub{color:#d9a441;font-size:12px;letter-spacing:.18em}
+  .ver{margin-left:auto;color:#8a7a5c;font-size:11px}
+  #clear{background:none;border:1px solid #3a2c1c;color:#b8a888;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:12px}
+  #clear:active{border-color:#d9a441;color:#d9a441}
+  #log{flex:1;overflow-y:auto;padding:18px 16px 24px;-webkit-overflow-scrolling:touch}
+  .msg{max-width:88%;margin:0 0 14px;padding:12px 15px;border-radius:14px;line-height:1.75;font-size:15.5px;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+  .user{margin-left:auto;background:#2e2113;border:1px solid #57401f}
+  .assistant{margin-right:auto;background:#1e1710;border:1px solid #3a2c1c}
+  .err{margin-right:auto;background:#2a1410;border:1px solid #6e3524;color:#e8b8a8}
+  .empty{color:#8a7a5c;text-align:center;margin-top:18vh;line-height:2;font-size:14px}
+  .ring{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;border:3px solid #d9a441;box-shadow:0 0 18px rgba(217,164,65,.55),inset 0 0 12px rgba(217,164,65,.35)}
+  #tokenbar{display:none;padding:14px 16px;border-top:1px solid #3a2c1c;background:#1a130c}
+  #tokenbar p{margin:0 0 10px;font-size:13px;color:#b8a888;line-height:1.7}
+  .row{display:flex;gap:10px}
+  input,textarea{flex:1;background:#0f0b07;color:#e8dcc8;border:1px solid #3a2c1c;border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;resize:none}
+  input:focus,textarea:focus{border-color:#d9a441}
+  button.send{background:#d9a441;color:#1a1206;border:none;border-radius:12px;padding:0 20px;font-family:inherit;font-size:15px;font-weight:600}
+  button.send:disabled{opacity:.45}
+  #composer{padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #3a2c1c;background:#1a130c}
+  #input{max-height:140px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Glimmer</h1>
+  <div class="sub">Muse Glimmer 1.5</div>
+  <div class="ver">v1.0.0</div>
+  <button id="clear" type="button">消去</button>
+</header>
+<div id="log"></div>
+<div id="tokenbar">
+  <p>初回だけ、アクセストークンを入れてください。端末の中だけに保存されます。</p>
+  <div class="row">
+    <input id="token" type="password" autocomplete="off" placeholder="アクセストークン">
+    <button class="send" id="savetoken" type="button">保存</button>
+  </div>
+</div>
+<div id="composer">
+  <div class="row">
+    <textarea id="input" rows="1" placeholder="Glimmerに話しかける"></textarea>
+    <button class="send" id="send" type="button">送信</button>
+  </div>
+</div>
+<script>
+"use strict";
+const WORKER = "https://glimmer-relay.absol-lab.workers.dev/chat";
+const LS_HISTORY = "glimmer-history-v1";
+const LS_TOKEN = "glimmer-token-v1";
+const logEl = document.getElementById("log");
+const inputEl = document.getElementById("input");
+const sendBtn = document.getElementById("send");
+const tokenbar = document.getElementById("tokenbar");
+let history = [];
+try { history = JSON.parse(localStorage.getItem(LS_HISTORY) || "[]"); } catch (e) { history = []; }
+if (!Array.isArray(history)) history = [];
+let busy = false;
+
+function save() { try { localStorage.setItem(LS_HISTORY, JSON.stringify(history.slice(-60))); } catch (e) {} }
+function bubble(role, text) {
+  const empty = logEl.querySelector(".empty");
+  if (empty) empty.remove();
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+  d.textContent = text;
+  logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+  return d;
+}
+function renderAll() {
+  logEl.innerHTML = "";
+  if (!history.length) {
+    const d = document.createElement("div");
+    d.className = "empty";
+    d.innerHTML = '<div class="ring"></div>Muse Glimmer 1.5 30B Uncensored<br>この部屋には、こいつだけがいる。';
+    logEl.appendChild(d);
+    return;
+  }
+  for (const m of history) bubble(m.role === "user" ? "user" : "assistant", m.content);
+}
+function token() { return localStorage.getItem(LS_TOKEN) || ""; }
+function refreshTokenBar() { tokenbar.style.display = token() ? "none" : "block"; }
+
+document.getElementById("savetoken").addEventListener("click", () => {
+  const v = document.getElementById("token").value.trim();
+  if (!v) return;
+  localStorage.setItem(LS_TOKEN, v);
+  document.getElementById("token").value = "";
+  refreshTokenBar();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  if (busy) return;
+  history = [];
+  save();
+  renderAll();
+});
+inputEl.addEventListener("input", () => {
+  inputEl.style.height = "auto";
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";
+});
+
+async function send() {
+  const text = inputEl.value.trim();
+  if (!text || busy) return;
+  if (!token()) { refreshTokenBar(); bubble("err", "先にアクセストークンを入れてください。"); return; }
+  busy = true;
+  sendBtn.disabled = true;
+  inputEl.value = "";
+  inputEl.style.height = "auto";
+  history.push({ role: "user", content: text });
+  save();
+  bubble("user", text);
+  const out = bubble("assistant", "…");
+  let reply = "";
+  try {
+    const res = await fetch(WORKER, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token() },
+      body: JSON.stringify({ messages: history.slice(-40), stream: true }),
+    });
+    if (!res.ok) {
+      let msg = "エラー " + res.status;
+      try { const j = await res.json(); if (j && j.error) msg += "：" + j.error; } catch (e) {}
+      if (res.status === 401) msg += "（トークンが違うかも。下の欄で入れ直して）";
+      if (res.status === 401) { localStorage.removeItem(LS_TOKEN); refreshTokenBar(); }
+      out.className = "msg err";
+      out.textContent = msg;
+      return;
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for (const line of lines) {
+        const s = line.trim();
+        if (!s.startsWith("data:")) continue;
+        const data = s.slice(5).trim();
+        if (data === "[DONE]") continue;
+        try {
+          const j = JSON.parse(data);
+          const delta = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+          if (delta) { reply += delta; out.textContent = reply; logEl.scrollTop = logEl.scrollHeight; }
+        } catch (e) {}
+      }
+    }
+    if (!reply) { out.className = "msg err"; out.textContent = "返事が空だった。もう一度送ってみて。"; return; }
+    history.push({ role: "assistant", content: reply });
+    save();
+  } catch (e) {
+    out.className = "msg err";
+    out.textContent = "通信できなかった：" + e.message;
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+  }
+}
+sendBtn.addEventListener("click", send);
+renderAll();
+refreshTokenBar();
+</script>
+</body>
+</html>
