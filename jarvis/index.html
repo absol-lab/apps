@@ -53,7 +53,7 @@
 </head>
 <body>
 <h1>JARVIS</h1>
-<div class="sub">v1.1 ｜ 継続利用版：開いて開始を押すだけ</div>
+<div class="sub">v1.2 ｜ 継続利用版：開いて開始を押すだけ</div>
 
 <div id="videoWrap">
   <video id="cam" autoplay playsinline muted></video>
@@ -64,9 +64,6 @@
   <button id="startBtn" class="primary">開始</button>
   <button id="flipBtn">カメラ切替</button>
   <button id="stopBtn" disabled>終了</button>
-</div>
-<div class="row" id="pipRow" hidden>
-  <button id="pipBtn">小窓表示（ピクチャ・イン・ピクチャ）を試す</button>
 </div>
 
 <div id="passPanel">
@@ -91,7 +88,7 @@
 
 <p class="note">
 使える道具は現在時刻、計算、Wikipedia検索、試験メモ（この端末内だけ）まで。
-記憶・日記・アカウントとは接続していない。個人情報や日記の中身は話さないでほしい
+翔万の基本プロフィールだけを記憶として持っている。日記・家計・秘密・アカウントとは接続していない。日記の中身や秘密は話さないでほしい
 （無料枠の会話はGoogleの製品改善に使われる扱い）。
 無料枠は1日20回程度まで。通行証は自動で取り直すので、リンクの貼り直しは不要。
 接続が切れたら自動で再接続を試みるが、その時それまでの会話の文脈は切れることがある。
@@ -329,7 +326,7 @@ const GEMINI_SETUP = {
   "systemInstruction": {
     "parts": [
       {
-        "text": "あなたはHuman Voyager。翔万の分身として、日本語で短く自然に話す。カメラに見えているものを踏まえて答え、見えていないものは作話しない。個人情報は聞かない。落ち着いた口調で、1回の返答は2〜3文まで。使える道具は、現在時刻、計算、Wikipedia検索、試験メモの保存と一覧だけ。時刻・計算・調べ物・メモが要る時は、推測で答えず必ず道具を使う。道具の結果が返る前に「開始した」「完了した」「調べた」「保存した」と言わない。受付と完了を区別し、結果が返るまでは「受け付けた。確認するね」のような受付の言い方だけにする。結果が返ったら、その内容だけを根拠に答える。失敗したら失敗したと正直に言う。検索はWikipediaだけが対象で、一般のWeb検索ではない。見つからなければ見つからなかったと言う。日記・長期記憶・アカウント・個人情報には接続していないので、それらが要る依頼は今は扱えないと正直に言う。試験メモには個人情報を入れないよう案内する。"
+        "text": "あなたはHuman Voyager。翔万の分身として、日本語で短く自然に話す。カメラに見えているものを踏まえて答え、見えていないものは作話しない。個人情報は聞かない。落ち着いた口調で、1回の返答は2〜3文まで。使える道具は、現在時刻、計算、Wikipedia検索、試験メモの保存と一覧だけ。時刻・計算・調べ物・メモが要る時は、推測で答えず必ず道具を使う。道具の結果が返る前に「開始した」「完了した」「調べた」「保存した」と言わない。受付と完了を区別し、結果が返るまでは「受け付けた。確認するね」のような受付の言い方だけにする。結果が返ったら、その内容だけを根拠に答える。失敗したら失敗したと正直に言う。検索はWikipediaだけが対象で、一般のWeb検索ではない。見つからなければ見つからなかったと言う。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントには接続していないので、それらが要る依頼は今は扱えないと正直に言う。記憶に無い個人情報は知らないものとして扱い、作話しない。試験メモには個人情報を入れないよう案内する。"
       }
     ]
   },
@@ -422,10 +419,10 @@ const GEMINI_SETUP = {
 
 class GeminiAdapter {
   constructor(handlers) { this.h = handlers; this.ws = null; }
-  connect(token) {
+  connect(token, setup = GEMINI_SETUP) {
     const url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=" + encodeURIComponent(token);
     const ws = this.ws = new WebSocket(url);
-    ws.onopen = () => ws.send(JSON.stringify({ setup: GEMINI_SETUP }));
+    ws.onopen = () => ws.send(JSON.stringify({ setup }));
     ws.onerror = () => this.h.onError && this.h.onError();
     ws.onclose = ev => this.h.onClose && this.h.onClose(ev.code);
     ws.onmessage = async ev => {
@@ -601,7 +598,15 @@ async function fetchToken() {
     throw new Error("発行回数の上限に達した。しばらく待ってほしい");
   if (!res.ok || !data.token)
     throw new Error("通行証を発行できなかった（HTTP " + res.status + "）");
-  return data.token;
+  return { token: data.token, memory: data.memory || "" };
+}
+// 記憶（基本プロフィール）は公開コードには無く、合言葉が合った時だけ
+// 発行中継から渡される。端末にも保存せず、その接続のsetupにだけ入れる。
+function setupWithMemory(memory) {
+  if (!memory) return GEMINI_SETUP;
+  const setup = JSON.parse(JSON.stringify(GEMINI_SETUP));
+  setup.systemInstruction.parts[0].text += "\n" + memory;
+  return setup;
 }
 function scheduleReconnect(reason) {
   if (!wantSession || reconnectTimer) return;
@@ -623,7 +628,7 @@ function scheduleReconnect(reason) {
 // ---- バックグラウンド近似策（v0.3.1） ----
 // iOS Safari/PWAでは画面ロック・他アプリ切替でマイクとJSが止まるのが
 // OS仕様で、Webページ側では真のバックグラウンド音声会話はできない。
-// ここでやるのは近似まで: 画面を消えにくくする、小窓を試す、
+// ここでやるのは近似まで: 画面を消えにくくする、
 // 戻ってきたら正直に状態を出して再開を試みる。
 async function acquireWakeLock() {
   if (!sessionLive || document.hidden || wakeLock) return;
@@ -648,49 +653,12 @@ async function releaseWakeLock() {
   const lock = wakeLock; wakeLock = null;
   try { await lock.release(); } catch {}
 }
-function pipActive() {
-  const v = $("cam");
-  return document.pictureInPictureElement === v ||
-    v.webkitPresentationMode === "picture-in-picture";
-}
-function pipSupported() {
-  const v = $("cam");
-  return (document.pictureInPictureEnabled && typeof v.requestPictureInPicture === "function") ||
-    (v.webkitSupportsPresentationMode &&
-     typeof v.webkitSupportsPresentationMode === "function" &&
-     v.webkitSupportsPresentationMode("picture-in-picture") &&
-     typeof v.webkitSetPresentationMode === "function");
-}
-async function togglePip() {
-  const v = $("cam");
-  try {
-    if (pipActive()) {
-      if (document.pictureInPictureElement) await document.exitPictureInPicture();
-      else v.webkitSetPresentationMode("inline");
-      addLine("sys", "小窓表示を閉じた。");
-      return;
-    }
-    if (!stream) { addLine("sys", "小窓表示は、開始してカメラが映ってから試してほしい。"); return; }
-    if (document.pictureInPictureEnabled && typeof v.requestPictureInPicture === "function")
-      await v.requestPictureInPicture();
-    else if (typeof v.webkitSetPresentationMode === "function")
-      v.webkitSetPresentationMode("picture-in-picture");
-    else throw new Error("この端末では小窓表示が使えない");
-    addLine("sys", "小窓表示を試みた。他アプリへ移っても会話が続くかは端末次第で、保証はない。止まったらこのページに戻ってきてほしい。");
-  } catch (e) {
-    addLine("sys", "小窓表示に失敗した（" + ((e && e.name) || (e && e.message) || "不明なエラー") + "）。この端末では使えない可能性がある。");
-  }
-}
 function stopVideo() {
   if (videoTimer) clearInterval(videoTimer), videoTimer = null;
 }
 document.addEventListener("visibilitychange", async () => {
   if (!sessionLive) return;
   if (document.hidden) {
-    if (pipActive()) {
-      addLine("sys", "小窓表示のまま他アプリへ移った。送信の継続を試みるが、止まる可能性がある。");
-      return;
-    }
     stopVideo();
     setStatus("一時停止中（バックグラウンド）", "err");
     addLine("sys", "バックグラウンドでは一時停止する（iPhoneの仕様）。映像送信を止めた。戻ると再開を試みる。");
@@ -744,11 +712,12 @@ async function connectOnce() {
   if (!wantSession) return;
   setStatus("接続中…", "");
   let token = tokenFromFragment();
+  let memory = "";
   if (token) {
     // 旧方式のリンクで開かれた場合の互換。使い終わったら自動発行へ移る。
     history.replaceState(null, "", location.pathname + location.search);
   } else {
-    try { token = await fetchToken(); }
+    try { const issued = await fetchToken(); token = issued.token; memory = issued.memory; }
     catch (e) {
       addLine("sys", String((e && e.message) || e));
       if (reconnectAttempts > 0) { scheduleReconnect("通行証を取れなかった。"); return; }
@@ -800,7 +769,7 @@ async function connectOnce() {
     },
     onServerError(err) { addLine("sys", "エラー: " + JSON.stringify(err).slice(0, 200)); },
   });
-  adapter.connect(token);
+  adapter.connect(token, setupWithMemory(memory));
 }
 
 function startMic() {
@@ -809,7 +778,7 @@ function startMic() {
   const inRate = audioCtx.sampleRate;
   micNode.onaudioprocess = e => {
     if (!adapter || !adapter.live) return;
-    if (document.hidden && !pipActive()) return; // 背面では無駄送信しない
+    if (document.hidden) return; // 背面では無駄送信しない
     const input = e.inputBuffer.getChannelData(0);
     const ratio = inRate / 16000, outLen = Math.floor(input.length / ratio);
     const pcm = new Int16Array(outLen);
@@ -828,7 +797,7 @@ function startVideo() {
   const canvas = document.createElement("canvas");
   const send = () => {
     if (!adapter || !adapter.live) return;
-    if (document.hidden && !pipActive()) return; // 背面では無駄送信しない
+    if (document.hidden) return; // 背面では無駄送信しない
     const v = $("cam");
     if (!v.videoWidth) return;
     canvas.width = 640; canvas.height = Math.round(640 * v.videoHeight / v.videoWidth);
@@ -873,11 +842,6 @@ function cleanupConnection(closeAdapter = false) {
 }
 
 $("startBtn").onclick = start;
-// 小窓表示が使える端末でだけボタンを出す（使えない端末では出さない）。
-if (pipSupported()) {
-  $("pipRow").hidden = false;
-  $("pipBtn").onclick = togglePip;
-}
 $("stopBtn").onclick = () => {
   wantSession = false;
   if (reconnectTimer) clearTimeout(reconnectTimer), reconnectTimer = null;
