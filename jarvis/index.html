@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JARVIS</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JARVIS">
 <link rel="apple-touch-icon" href="../ai-timeline/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -54,7 +53,7 @@
 </head>
 <body>
 <h1>JARVIS</h1>
-<div class="sub">v1.0 ｜ 継続利用版：開いて開始を押すだけ</div>
+<div class="sub">v1.1 ｜ 継続利用版：開いて開始を押すだけ</div>
 
 <div id="videoWrap">
   <video id="cam" autoplay playsinline muted></video>
@@ -80,6 +79,13 @@
   </div>
 </div>
 
+<div class="row">
+  <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e8ecf1">
+    <input id="audioOnly" type="checkbox" style="width:20px;height:20px">
+    カメラなし（音声のみ・カメラ許可を聞かれない）
+  </label>
+</div>
+
 <div id="jobs" aria-live="polite"></div>
 <div id="log"></div>
 
@@ -92,6 +98,7 @@
 会話中は画面が自動で消えないようにする（対応端末のみ）。ただし画面ロックや
 他アプリへの切替では、iPhoneの仕様でマイクとこのページの処理が止まる。
 バックグラウンド通話はMuseアプリ内音声が担当で、ここは画面を開いて使う場所。
+マイク／カメラの許可を毎回聞かれる場合は、Safariでこのページを開き、アドレス欄左のページメニュー→「ウェブサイトの設定」でカメラとマイクを「許可」にすると次から聞かれない（ホーム画面のアイコンから開く場合は、追加時に「Webアプリとして開く」をオフにしてSafariで開く形にすること）。
 </p>
 
 <script>
@@ -534,17 +541,20 @@ function cameraErrorText(e) {
 }
 
 // カメラの寿命は接続と分離する。切断してもプレビューは映り続ける。
+const audioOnlyMode = () => $("audioOnly") && $("audioOnly").checked;
 async function ensureCamera() {
   const live = t => t && t.readyState === "live";
-  if (stream && live(stream.getVideoTracks()[0]) && live(stream.getAudioTracks()[0])) {
+  if (stream && live(stream.getAudioTracks()[0]) &&
+      (audioOnlyMode() || live(stream.getVideoTracks()[0]))) {
     if ($("cam").srcObject !== stream) $("cam").srcObject = stream;
     try { await $("cam").play(); } catch {}
     return true;
   }
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
   try {
+    // マイクとカメラは1回の要求にまとめる（許可ダイアログを増やさない）
     stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: facing, width: { ideal: 640 } },
+      video: audioOnlyMode() ? false : { facingMode: facing, width: { ideal: 640 } },
       audio: { echoCancellation: true, noiseSuppression: true }
     });
   } catch (e) {
@@ -813,6 +823,7 @@ function startMic() {
 }
 
 function startVideo() {
+  if (!stream || !stream.getVideoTracks()[0]) return; // 音声のみ
   if (videoTimer) clearInterval(videoTimer);
   const canvas = document.createElement("canvas");
   const send = () => {
@@ -877,6 +888,7 @@ $("stopBtn").onclick = () => {
   setStartEnabled(true, "開始");
 };
 $("flipBtn").onclick = async () => {
+  if (audioOnlyMode()) { addLine("sys", "音声のみモードではカメラ切替は使えない。チェックを外して開始し直してほしい。"); return; }
   facing = facing === "user" ? "environment" : "user";
   if (!stream || !stream.getVideoTracks()[0] || stream.getVideoTracks()[0].readyState !== "live") {
     await ensureCamera(); return;
@@ -904,6 +916,15 @@ if (!getPass() && !tokenFromFragment()) {
   addLine("sys", "最初に一度だけ合言葉を入れて保存してほしい。以後は開いて開始を押すだけになる。");
 }
 
+// 音声のみ選択は端末内に保存する
+try { $("audioOnly").checked = localStorage.getItem("jarvis_audio_only") === "1"; } catch {}
+$("audioOnly").onchange = () => {
+  try { localStorage.setItem("jarvis_audio_only", $("audioOnly").checked ? "1" : "0"); } catch {}
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; $("cam").srcObject = null; }
+  addLine("sys", $("audioOnly").checked
+    ? "音声のみモードにした。次回開始からカメラ許可を聞かれない。"
+    : "カメラありモードにした。次回開始でカメラも使う。");
+};
 // 検証用に道具層だけ公開する（個人情報は含まない）。
 window.__jarvisTools = { TOOL_DEFS, calculateExpr, ToolRuntime, runtime };
 </script>
