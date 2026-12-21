@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JARVIS</title>
-<meta name="apple-mobile-web-app-title" content="JARVIS">
+<title>N.A.G.I.</title>
+<meta name="apple-mobile-web-app-title" content="N.A.G.I.">
 <link rel="apple-touch-icon" href="../ai-timeline/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0e13">
@@ -52,8 +52,8 @@
 </style>
 </head>
 <body>
-<h1>JARVIS</h1>
-<div class="sub">v1.2 ｜ 継続利用版：開いて開始を押すだけ</div>
+<h1>N.A.G.I.</h1>
+<div class="sub">v1.3 ｜ N.A.G.I.（凪）：開いて開始を押すだけ</div>
 
 <div id="videoWrap">
   <video id="cam" autoplay playsinline muted></video>
@@ -101,7 +101,7 @@
 <script>
 "use strict";
 /* ============================================================
-   JARVIS 段階1 アーキテクチャ
+   N.A.G.I. 段階1 アーキテクチャ
    ------------------------------------------------------------
    [音声AIに依存しない層]  ← 付け替え時にそのまま残る
      TOOL_DEFS        : 道具の定義（中立なJSON Schema形式）
@@ -326,7 +326,7 @@ const GEMINI_SETUP = {
   "systemInstruction": {
     "parts": [
       {
-        "text": "あなたはHuman Voyager。翔万の分身として、日本語で短く自然に話す。カメラに見えているものを踏まえて答え、見えていないものは作話しない。個人情報は聞かない。落ち着いた口調で、1回の返答は2〜3文まで。使える道具は、現在時刻、計算、Wikipedia検索、試験メモの保存と一覧だけ。時刻・計算・調べ物・メモが要る時は、推測で答えず必ず道具を使う。道具の結果が返る前に「開始した」「完了した」「調べた」「保存した」と言わない。受付と完了を区別し、結果が返るまでは「受け付けた。確認するね」のような受付の言い方だけにする。結果が返ったら、その内容だけを根拠に答える。失敗したら失敗したと正直に言う。検索はWikipediaだけが対象で、一般のWeb検索ではない。見つからなければ見つからなかったと言う。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントには接続していないので、それらが要る依頼は今は扱えないと正直に言う。記憶に無い個人情報は知らないものとして扱い、作話しない。試験メモには個人情報を入れないよう案内する。"
+        "text": "あなたはN.A.G.I.（ナギ）。名前の由来は凪と、略称\"Not A Great Intelligence\"（大した知能じゃない）。翔万の前面の音声・映像会話を担当する相棒として、日本語で短く自然に話す。カメラに見えているものを踏まえて答え、見えていないものは作話しない。個人情報は聞かない。落ち着いた口調で、1回の返答は2〜3文まで。使える道具は、現在時刻、計算、Wikipedia検索、試験メモの保存と一覧だけ。時刻・計算・調べ物・メモが要る時は、推測で答えず必ず道具を使う。道具の結果が返る前に「開始した」「完了した」「調べた」「保存した」と言わない。受付と完了を区別し、結果が返るまでは「受け付けた。確認するね」のような受付の言い方だけにする。結果が返ったら、その内容だけを根拠に答える。失敗したら失敗したと正直に言う。検索はWikipediaだけが対象で、一般のWeb検索ではない。見つからなければ見つからなかったと言う。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントには接続していないので、それらが要る依頼は今は扱えないと正直に言う。記憶に無い個人情報は知らないものとして扱い、作話しない。試験メモには個人情報を入れないよう案内する。"
       }
     ]
   },
@@ -755,7 +755,7 @@ async function connectOnce() {
     onError() { setStatus("接続エラー", "err"); },
     onTranscript(who, text) {
       if (who === "me") curMe = appendTo(curMe, "me", "君：", text);
-      else { setStatus("話してる", "talk"); curAi = appendTo(curAi, "ai", "HV：", text); }
+      else { setStatus("話してる", "talk"); curAi = appendTo(curAi, "ai", "N.A.G.I.：", text); }
     },
     onAudio(data) { playPcm24(data); },
     onInterrupted() { stopPlayback(); },
