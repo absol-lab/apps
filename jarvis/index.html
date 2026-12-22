@@ -71,6 +71,8 @@ input::placeholder{color:var(--wfacesub)}
 input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;padding:0;accent-color:var(--wchip)}
 .checkrow{display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:8px 12px;min-height:48px;margin:10px 0;cursor:pointer}
 #status{display:flex;align-items:center;gap:7px;margin:8px 2px 0;font-size:14px;min-height:24px}
+#mediaNotice{display:none;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:9px 11px;margin:8px 0 0;font-size:14px;line-height:1.6}
+#mediaNotice.show{display:block}
 #dot{width:10px;height:10px;flex:none;background:#888;border:1px solid var(--wdark)}
 #dot.on{background:#2e9e5b}#dot.talk{background:var(--wplay)}#dot.err{background:#c0392b}
 #jobs{display:none;margin:0 0 10px}#jobs.show{display:block}
@@ -223,7 +225,7 @@ details.help{margin:0 0 6px}details.help>summary{min-height:36px;padding:6px 2px
 </head>
 <body>
 <header><div class="hrow">
-<h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="verBadge">v1.11</span><div class="hsp"></div>
+<h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="verBadge">v1.12</span><div class="hsp"></div>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
 </div></header>
@@ -232,6 +234,7 @@ details.help{margin:0 0 6px}details.help>summary{min-height:36px;padding:6px 2px
 <div class="secttl">Talk ｜ NEED ANYTHING? GOT IT.</div>
 <div id="videoWrap"><video id="cam" autoplay playsinline muted></video><div id="nagiLight" aria-hidden="true"><div class="core"></div></div></div>
 <div id="status"><span id="dot"></span><span id="statusText">未接続</span></div>
+<div id="mediaNotice" role="alert"></div>
 <div id="passPanel">
   <p>最初に一度だけ合言葉を入れてほしい。合言葉はこの端末の中だけに保存され、
   通行証の自動発行に使う。Cloudflare側に設定した合言葉と同じものを入れること。</p>
@@ -685,10 +688,7 @@ function setStatus(text, cls) {
   $("statusText").textContent = text;
   $("dot").className = cls || "";
   document.body.dataset.state = cls || "idle";
-  const audioOnly = $("audioOnly") && $("audioOnly").checked;
-  const liveCam = (cls === "on" || cls === "talk") && !audioOnly && stream && stream.getVideoTracks()[0];
-  $("videoWrap").classList.toggle("live-cam", !!liveCam);
-  $("flipBtn").disabled = !(cls === "on" || cls === "talk") || !!audioOnly;
+  refreshPreview();
   if (window.__nagiStatus) window.__nagiStatus(text, cls);
   if (window.__nagiSyncStop) window.__nagiSyncStop();
 }
@@ -715,46 +715,77 @@ function tokenFromFragment() {
   const m = location.hash.match(/[#&]t=([^&]+)/);
   return m ? decodeURIComponent(m[1]) : null;
 }
-function cameraErrorText(e) {
-  switch (e && e.name) {
+function refreshPreview() {
+  const audioOnly = $("audioOnly") && $("audioOnly").checked;
+  const vt = stream && stream.getVideoTracks()[0];
+  const liveCam = !audioOnly && vt && vt.readyState === "live";
+  $("videoWrap").classList.toggle("live-cam", !!liveCam);
+  $("flipBtn").disabled = !liveCam;
+}
+function showMediaNotice(text) {
+  const el = $("mediaNotice");
+  el.textContent = text || "";
+  el.classList.toggle("show", !!text);
+}
+function cameraErrorText(e, kind) {
+  const name = (e && e.name) || "不明なエラー";
+  const k = kind || "カメラ／マイク";
+  let base;
+  switch (name) {
     case "NotAllowedError":
     case "SecurityError":
-      return "カメラ／マイクの許可が出ていない。ブラウザの許可をオンにしてから、もう一度開始を押してほしい。";
+      base = k + "の許可が出ていない。Safariのアドレス欄左のページメニュー→「ウェブサイトの設定」で" + k + "を「許可」にしてから、もう一度STARTを押してほしい。ホーム画面のアイコンから開いている場合は、Safariで開き直して試してほしい。";
+      break;
     case "NotFoundError":
     case "OverconstrainedError":
-      return "使えるカメラ／マイクが見つからなかった。";
+      base = "使える" + k + "が見つからなかった。";
+      break;
     case "NotReadableError":
     case "AbortError":
-      return "カメラ／マイクを他のアプリが使っているか、開けなかった。他のアプリを閉じてから試してほしい。";
+      base = k + "を他のアプリが使っているか、開けなかった。他のアプリを閉じてから試してほしい。";
+      break;
     default:
-      return "カメラ／マイクを開けなかった（" + ((e && e.name) || "不明なエラー") + "）。";
+      base = k + "を開けなかった。";
   }
+  return base + "（" + name + "）";
 }
 
 // カメラの寿命は接続と分離する。切断してもプレビューは映り続ける。
 const audioOnlyMode = () => $("audioOnly") && $("audioOnly").checked;
 async function ensureCamera() {
   const live = t => t && t.readyState === "live";
-  if (stream && live(stream.getAudioTracks()[0]) &&
-      (audioOnlyMode() || live(stream.getVideoTracks()[0]))) {
-    if ($("cam").srcObject !== stream) $("cam").srcObject = stream;
-    try { await $("cam").play(); } catch {}
-    return true;
+  const attach = () => { if ($("cam").srcObject !== stream) $("cam").srcObject = stream;
+    $("cam").play().catch(() => {}); refreshPreview(); };
+  const tryVideo = async () => {
+    try {
+      const vs = await navigator.mediaDevices.getUserMedia(
+        { video: { facingMode: facing, width: { ideal: 640 } } });
+      vs.getVideoTracks().forEach(t => stream.addTrack(t));
+      showMediaNotice("");
+      return true;
+    } catch (e) {
+      const msg = "カメラだけ開けなかったので、音声だけで続ける。" + cameraErrorText(e, "カメラ");
+      addLine("sys", msg); showMediaNotice(msg);
+      return false;
+    }
+  };
+  if (stream && live(stream.getAudioTracks()[0])) {
+    if (audioOnlyMode() || live(stream.getVideoTracks()[0])) { attach(); return true; }
+    await tryVideo(); attach(); return true; // カメラ失敗でも音声会話は続ける
   }
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  // マイクとカメラは分けて要求する。カメラだけ失敗しても音声会話を止めない。
   try {
-    // マイクとカメラは1回の要求にまとめる（許可ダイアログを増やさない）
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: audioOnlyMode() ? false : { facingMode: facing, width: { ideal: 640 } },
-      audio: { echoCancellation: true, noiseSuppression: true }
-    });
+    stream = await navigator.mediaDevices.getUserMedia(
+      { audio: { echoCancellation: true, noiseSuppression: true } });
   } catch (e) {
-    addLine("sys", cameraErrorText(e));
-    setStatus("カメラが開けない", "err");
+    const msg = cameraErrorText(e, "マイク");
+    addLine("sys", msg); showMediaNotice(msg);
+    setStatus("マイクが開けない", "err");
     return false;
   }
-  $("cam").srcObject = stream;
-  try { await $("cam").play(); } catch {}
+  if (!audioOnlyMode()) await tryVideo(); else showMediaNotice("");
+  attach();
   return true;
 }
 
@@ -1061,7 +1092,7 @@ $("stopBtn").onclick = () => {
   if (reconnectTimer) clearTimeout(reconnectTimer), reconnectTimer = null;
   sessionLive = false;
   cleanupConnection(true);
-  setStatus("終了（カメラは表示中）", "");
+  setStatus(stream && stream.getVideoTracks()[0] && stream.getVideoTracks()[0].readyState === "live" && !audioOnlyMode() ? "終了（カメラは表示中）" : "終了", "");
   addLine("sys", "終了した。カメラは映ったまま。もう一度話す時は開始を押してほしい。");
   setStartEnabled(true, "START");
 };
@@ -1078,7 +1109,7 @@ $("flipBtn").onclick = async () => {
     stream.removeTrack(old); old.stop(); stream.addTrack(track);
     $("cam").srcObject = stream;
     try { await $("cam").play(); } catch {}
-  } catch (e) { addLine("sys", "カメラ切替に失敗した。" + cameraErrorText(e)); }
+  } catch (e) { const msg = "カメラ切替に失敗した。" + cameraErrorText(e, "カメラ"); addLine("sys", msg); showMediaNotice(msg); }
 };
 // 合言葉パネル（初回だけ入力、以後は端末内保存で自動発行）
 $("passSaveBtn").onclick = () => {
@@ -1099,6 +1130,7 @@ try { $("audioOnly").checked = localStorage.getItem("jarvis_audio_only") === "1"
 $("audioOnly").onchange = () => {
   try { localStorage.setItem("jarvis_audio_only", $("audioOnly").checked ? "1" : "0"); } catch {}
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; $("cam").srcObject = null; }
+  showMediaNotice(""); refreshPreview();
   addLine("sys", $("audioOnly").checked
     ? "音声のみモードにした。次回開始からカメラ許可を聞かれない。"
     : "カメラありモードにした。次回開始でカメラも使う。");
@@ -1128,7 +1160,7 @@ function showTab(name){document.querySelectorAll(".tabpage").forEach(p=>p.classL
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("setbtn").addEventListener("click",()=>showTab("settings"));
 // update history / bell
-const HISTORY=[["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1204,7 +1236,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>"パターン"+ui.theme+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.11","panel"],
+        ["about","このアプリについて",()=>"v1.12","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1316,12 +1348,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.11（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.12（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.11 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.12 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
