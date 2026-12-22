@@ -223,7 +223,7 @@ details.help{margin:0 0 6px}details.help>summary{min-height:36px;padding:6px 2px
 </head>
 <body>
 <header><div class="hrow">
-<h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="verBadge">v1.10</span><div class="hsp"></div>
+<h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="verBadge">v1.11</span><div class="hsp"></div>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
 </div></header>
@@ -1128,7 +1128,7 @@ function showTab(name){document.querySelectorAll(".tabpage").forEach(p=>p.classL
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("setbtn").addEventListener("click",()=>showTab("settings"));
 // update history / bell
-const HISTORY=[["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1204,7 +1204,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>"パターン"+ui.theme+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.10","panel"],
+        ["about","このアプリについて",()=>"v1.11","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1316,12 +1316,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.10（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.11（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.10 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.11 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
