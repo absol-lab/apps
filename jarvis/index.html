@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="N.A.G.I.">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ECE0CC">
+<meta name="theme-color" content="#23282B">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
 <style>
 /* UI v1.10 移植台帳: 母体は33RPM v3.340 (~/workspace/music-standalone/index.html)。
@@ -19,12 +19,13 @@
    同ファイル .win95-icon の data URI 資産そのもの。ボタン凸/入力凹はDamplow型。
    第3層: Talk映像・声調節・通知・データ表示はN.A.G.I.固有。 */
 :root{--wfont:"DotGothic16","MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;--fscale:1}
-body[data-wtheme="1"]{--bg:#CDC1AC; --panel:#ECE0CC; --panel2:#D8CBB9; --line:#B2AA9C; --tx:#190A05; --sub:#6B5B49; --acc:#631319; --wface:#BA9566; --wface2:#D8CBB9; --whi:#FFFADB; --wlight:#ECE0CC; --wshadow:#190A05; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#6B5B49; --wbtntx:#190A05; --wsunkentx:#190A05; --wtitle:#081531; --wtitletx:#FFFADB; --wsel:#D2AF7D; --wseltx:#190A05; --wchip:#631319; --wchiptx:#FFFADB; --wplay:#B38A00; --wplaytx:#190A05; --wnav:#081531; --wnavtx:#FFFADB; --wnavface:#BA9566; --wnavfacetx:#190A05; --wbadge:#631319; --wbadgetx:#FFFADB;}
+body[data-wtheme="1"]{--bg:#23282B; --panel:#3A4147; --panel2:#4A525A; --line:#171B1E; --tx:#F2EEE4; --sub:#B9B2A4; --acc:#E7AB38; --wface:#565F67; --wface2:#8A939B; --whi:#D8DEE2; --wlight:#9AA4AC; --wshadow:#20262B; --wdark:#101416; --wsunken:#191E22; --wfacetx:#F2EEE4; --wfacesub:#C4BCA9; --wbtntx:#14181B; --wsunkentx:#F2EEE4; --wtitle:#1C2126; --wtitletx:#E7AB38; --wsel:#E7AB38; --wseltx:#1A1408; --wchip:#E7AB38; --wchiptx:#1A1408; --wplay:#E7AB38; --wplaytx:#1A1408; --wnav:#E7AB38; --wnavtx:#1A1408; --wnavface:#2E353B; --wnavfacetx:#F2EEE4; --wbadge:#B33A2B; --wbadgetx:#FFFFFF;}
 body[data-wtheme="2"]{--bg:#1B2742; --panel:#ECE0CC; --panel2:#D8CBB9; --line:#33415E; --tx:#FFFADB; --sub:#A9B4C6; --acc:#B38A00; --wface:#26324E; --wface2:#D8CBB9; --whi:#FFFADB; --wlight:#7286A3; --wshadow:#081531; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#6B5B49; --wbtntx:#190A05; --wsunkentx:#190A05; --wtitle:#B38A00; --wtitletx:#190A05; --wsel:#631319; --wseltx:#FFFADB; --wchip:#B38A00; --wchiptx:#190A05; --wplay:#631319; --wplaytx:#FFFADB; --wnav:#B38A00; --wnavtx:#190A05; --wnavface:#26324E; --wnavfacetx:#FFFADB; --wbadge:#631319; --wbadgetx:#FFFADB;}
 body[data-wtheme="3"]{--bg:#ECE0CC; --panel:#FFFADB; --panel2:#D8CBB9; --line:#CDC1AC; --tx:#190A05; --sub:#7A6A56; --acc:#631319; --wface:#BA9566; --wface2:#D8CBB9; --whi:#FFFADB; --wlight:#ECE0CC; --wshadow:#190A05; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#7A6A56; --wbtntx:#190A05; --wsunkentx:#190A05; --wtitle:#4E627E; --wtitletx:#FFFADB; --wsel:#D2AF7D; --wseltx:#190A05; --wchip:#631319; --wchiptx:#FFFADB; --wplay:#081531; --wplaytx:#FFFADB; --wnav:#B38A00; --wnavtx:#190A05; --wnavface:#BA9566; --wnavfacetx:#190A05; --wbadge:#631319; --wbadgetx:#FFFADB;}
 body[data-wtheme="4"]{--bg:#E4D6BC; --panel:#ECE0CC; --panel2:#D2AF7D; --line:#C4B294; --tx:#190A05; --sub:#75604A; --acc:#631319; --wface:#D99A16; --wface2:#D2AF7D; --whi:#FFFADB; --wlight:#ECE0CC; --wshadow:#190A05; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#75604A; --wbtntx:#190A05; --wsunkentx:#190A05; --wtitle:#081531; --wtitletx:#FFFADB; --wsel:#B38A00; --wseltx:#190A05; --wchip:#631319; --wchiptx:#FFFADB; --wplay:#081531; --wplaytx:#FFFADB; --wnav:#631319; --wnavtx:#FFFADB; --wnavface:#D99A16; --wnavfacetx:#190A05; --wbadge:#B38A00; --wbadgetx:#190A05;}
 body[data-wtheme="5"]{--bg:#5E718C; --panel:#ECE0CC; --panel2:#D8CBB9; --line:#4E627E; --tx:#FFFADB; --sub:#C9D2DE; --acc:#B38A00; --wface:#7286A3; --wface2:#D8CBB9; --whi:#FFFADB; --wlight:#ECE0CC; --wshadow:#081531; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#6B5B49; --wbtntx:#190A05; --wsunkentx:#190A05; --wtitle:#190A05; --wtitletx:#FFFADB; --wsel:#D99A16; --wseltx:#190A05; --wchip:#631319; --wchiptx:#FFFADB; --wplay:#B38A00; --wplaytx:#190A05; --wnav:#081531; --wnavtx:#FFFADB; --wnavface:#7286A3; --wnavfacetx:#FFFADB; --wbadge:#631319; --wbadgetx:#FFFADB;}
 body[data-wtheme="6"]{--bg:#190A05; --panel:#ECE0CC; --panel2:#2B1A10; --line:#4A3421; --tx:#FFFADB; --sub:#C9B294; --acc:#B38A00; --wface:#3A2818; --wface2:#2B1A10; --whi:#FFFADB; --wlight:#BA9566; --wshadow:#190A05; --wdark:#190A05; --wsunken:#FFFADB; --wfacetx:#190A05; --wfacesub:#6B5B49; --wbtntx:#FFFADB; --wsunkentx:#190A05; --wtitle:#081531; --wtitletx:#FFFADB; --wsel:#631319; --wseltx:#FFFADB; --wchip:#B38A00; --wchiptx:#190A05; --wplay:#631319; --wplaytx:#FFFADB; --wnav:#B38A00; --wnavtx:#190A05; --wnavface:#3A2818; --wnavfacetx:#FFFADB; --wbadge:#631319; --wbadgetx:#FFFADB;}
+body[data-wtheme="7"]{--bg:#6E777F; --panel:#D9DDE0; --panel2:#B9C0C6; --line:#565F67; --tx:#F2EEE4; --sub:#E8E2D4; --acc:#8A6408; --wface:#9AA4AC; --wface2:#C9CFD4; --whi:#FFFFFF; --wlight:#EEF1F3; --wshadow:#565F67; --wdark:#2A3138; --wsunken:#F4F1E8; --wfacetx:#1E2429; --wfacesub:#4A4234; --wbtntx:#1E2429; --wsunkentx:#1E2429; --wtitle:#2E353B; --wtitletx:#E7AB38; --wsel:#E7AB38; --wseltx:#1A1408; --wchip:#2E353B; --wchiptx:#E7AB38; --wplay:#E7AB38; --wplaytx:#1A1408; --wnav:#2E353B; --wnavtx:#E7AB38; --wnavface:#8A939B; --wnavfacetx:#1E2429; --wbadge:#B33A2B; --wbadgetx:#FFFFFF;}
 *{box-sizing:border-box;-webkit-touch-callout:none}
 html,body{height:100%}
 html{background:var(--bg)}
@@ -153,6 +154,25 @@ input[type=range]::-moz-range-thumb{width:20px;height:30px;background:var(--wfac
 details.fold{margin-top:10px}details.fold>summary{padding:10px 2px;min-height:44px;cursor:pointer}
 details.help{margin:0 0 6px}details.help>summary{min-height:36px;padding:6px 2px;cursor:pointer;font-size:13px;color:var(--wfacesub)}
 :focus-visible{outline:1px dotted var(--acc);outline-offset:2px}
+/* 金属配色 v1.14: パターン1ガンメタル(既定)/7シルバー。アイコンの金属部屋・金の光と同世界。
+   面取りハイライト+継ぎ目+刷毛目グラデーション。金は存在・状態・操作焦点のみ。型・寸法は不変。 */
+body[data-wtheme="1"],body[data-wtheme="7"]{background-image:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.22) 46px 47px,rgba(255,255,255,.06) 47px 48px),repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.16) 92px 93px,rgba(255,255,255,.04) 93px 94px)}
+body[data-wtheme="1"].grain,body[data-wtheme="7"].grain{background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px),repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.22) 46px 47px,rgba(255,255,255,.06) 47px 48px),repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.16) 92px 93px,rgba(255,255,255,.04) 93px 94px);background-size:5px 5px,auto,auto}
+body[data-wtheme="1"] header,body[data-wtheme="7"] header{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%,rgba(0,0,0,.18));box-shadow:inset 0 1px 0 var(--whi),inset 0 -1px 0 rgba(231,171,56,.45)}
+body[data-wtheme="1"] .hsub,body[data-wtheme="1"] h1 .nagi{color:#E7AB38}
+body[data-wtheme="1"] .card,body[data-wtheme="1"] .setgroup,body[data-wtheme="1"] .checkrow,body[data-wtheme="1"] .memoitem,body[data-wtheme="1"] #mediaNotice,body[data-wtheme="1"] #passPanel,body[data-wtheme="1"] #bellpage,body[data-wtheme="1"] .job{background-image:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 40%,rgba(0,0,0,.16));box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow)}
+body[data-wtheme="7"] .card,body[data-wtheme="7"] .setgroup,body[data-wtheme="7"] .checkrow,body[data-wtheme="7"] .memoitem,body[data-wtheme="7"] #mediaNotice,body[data-wtheme="7"] #passPanel,body[data-wtheme="7"] #bellpage,body[data-wtheme="7"] .job{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(0,0,0,.10));box-shadow:inset 1px 1px 0 var(--whi),inset -1px -1px 0 var(--wshadow)}
+body[data-wtheme="1"] button,body[data-wtheme="7"] button{background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 48%,rgba(0,0,0,.16) 52%,rgba(0,0,0,.05))}
+body[data-wtheme="1"] button.primary,body[data-wtheme="7"] button.primary{background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 45%,rgba(0,0,0,.20));box-shadow:inset 1px 1px 0 #FFE5A0,inset -1px -1px 0 #7A5510,0 0 10px rgba(231,171,56,.35)}
+body[data-wtheme="1"] button.on,body[data-wtheme="1"] #nav button.on,body[data-wtheme="1"] .iconbtn.on{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.18));box-shadow:inset 1px 1px 0 #7A5510,0 0 8px rgba(231,171,56,.40)}
+body[data-wtheme="1"] button.danger{color:#5E1408}
+body[data-wtheme="1"] .secttl,body[data-wtheme="7"] .secttl{background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.25));box-shadow:inset 1px 1px 0 var(--wlight),inset 0 -1px 0 rgba(231,171,56,.55)}
+body[data-wtheme="1"] #nav,body[data-wtheme="7"] #nav,body[data-wtheme="1"] #stopbar,body[data-wtheme="7"] #stopbar{background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.22))}
+body[data-wtheme="1"] input,body[data-wtheme="1"] select,body[data-wtheme="1"] textarea,body[data-wtheme="1"] #log,body[data-wtheme="1"] #devlog{box-shadow:inset 2px 2px 0 rgba(0,0,0,.55),inset -1px -1px 0 rgba(255,255,255,.12)}
+body[data-wtheme="1"] #videoWrap{border-color:#101416 #9AA4AC #9AA4AC #101416;box-shadow:inset 2px 2px 0 rgba(0,0,0,.6),0 0 0 1px rgba(231,171,56,.35)}
+body[data-wtheme="1"] #nagiLight,body[data-wtheme="7"] #nagiLight{background:repeating-conic-gradient(#20262B 0% 25%,#171C20 0% 50%) 0 0/6px 6px}
+body[data-wtheme="1"] #nagiLight .core,body[data-wtheme="7"] #nagiLight .core{background:repeating-conic-gradient(#E7AB38 0% 25%,#B38A00 0% 50%) 0 0/6px 6px;filter:drop-shadow(0 0 14px rgba(231,171,56,.55))}
+body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 #passPanel{display:none;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:10px;margin:10px 0 0}#passPanel.show{display:block}#passPanel p{margin:0 0 8px;font-size:13px;line-height:1.6}#passPanel .row{margin:0}#passInput{flex:2;min-width:0}#passSaveBtn{flex:1}
 </style>
 <script>
@@ -233,7 +253,7 @@ details.help{margin:0 0 6px}details.help>summary{min-height:36px;padding:6px 2px
 </head>
 <body>
 <header><div class="hrow">
-<div class="brand"><div class="brandrow"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span></div><div class="hsub">NEED ANYTHING? GOT IT.</div></div><div class="hsp"></div><span id="verBadge">v1.13</span>
+<div class="brand"><div class="brandrow"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span></div><div class="hsub">NEED ANYTHING? GOT IT.</div></div><div class="hsp"></div><span id="verBadge">v1.14</span>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
 </div></header>
@@ -1169,7 +1189,7 @@ function showTab(name){document.querySelectorAll(".tabpage").forEach(p=>p.classL
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("setbtn").addEventListener("click",()=>showTab("settings"));
 // update history / bell
-const HISTORY=[["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1243,9 +1263,9 @@ const SET_GROUPS=[
         ["pass","合言葉",()=>getPassSafe()?"保存済み":"未入力","panel"],
         ["sound","サウンド",()=>"声 "+Math.round(ui.volume*100)+"%・クリック "+(ui.clickSound?"オン":"オフ"),"panel"]]],
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
-        ["texture","画面の質感",()=>"パターン"+ui.theme+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
+        ["texture","画面の質感",()=>(THEME_NAME[ui.theme]||("パターン"+ui.theme))+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.13","panel"],
+        ["about","このアプリについて",()=>"v1.14","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1323,7 +1343,8 @@ function openSet(kind){ // 量が多い声・声の調節だけ別ページ
   $("presetSave").onclick=()=>{const name=$("presetName").value.trim();if(!name){$("presetName").focus();return;}
    const a=presets();a.push({name,values:snap()});localStorage.setItem("jarvis_voice_presets_v1",JSON.stringify(a));$("presetName").value="";renderPresets();};}
 }
-const THEME_SWATCH={1:["#CDC1AC","#BA9566","#081531"],2:["#1B2742","#26324E","#B38A00"],3:["#ECE0CC","#BA9566","#4E627E"],4:["#E4D6BC","#D99A16","#631319"],5:["#5E718C","#7286A3","#081531"],6:["#190A05","#3A2818","#B38A00"]};
+const THEME_SWATCH={1:["#23282B","#3A4147","#E7AB38"],2:["#1B2742","#26324E","#B38A00"],3:["#ECE0CC","#BA9566","#4E627E"],4:["#E4D6BC","#D99A16","#631319"],5:["#5E718C","#7286A3","#081531"],6:["#190A05","#3A2818","#B38A00"],7:["#6E777F","#D9DDE0","#E7AB38"]};
+const THEME_NAME={1:"ガンメタル",2:"パターン2",3:"パターン3",4:"パターン4",5:"パターン5",6:"パターン6",7:"シルバー"};
 function buildPanel(kind,body){
  if(!body)return;
  if(kind==="camera"){const ao=$("audioOnly");
@@ -1338,8 +1359,8 @@ function buildPanel(kind,body){
    showTab("talk");const pp=$("passPanel");if(pp)pp.classList.add("show");};}
  else if(kind==="text"){body.innerHTML=slider("fscale","文字サイズ",0.85,1.3,0.01,fmtPct)+
   '<div class="note">入力欄は16px以上を維持する。</div>';bindSlider("fscale",fmtPct);}
- else if(kind==="texture"){body.innerHTML='<div class="voicegrid">'+[1,2,3,4,5,6].map(n=>
-   '<button data-theme="'+n+'" class="'+(ui.theme===n?"on":"")+'"><span class="swatch">'+THEME_SWATCH[n].map(c=>'<i style="background:'+c+'"></i>').join("")+'</span>パターン'+n+"</button>").join("")+
+ else if(kind==="texture"){body.innerHTML='<div class="voicegrid">'+[1,2,3,4,5,6,7].map(n=>
+   '<button data-theme="'+n+'" class="'+(ui.theme===n?"on":"")+'"><span class="swatch">'+THEME_SWATCH[n].map(c=>'<i style="background:'+c+'"></i>').join("")+'</span>'+THEME_NAME[n]+"</button>").join("")+
   '</div><div class="row"><button id="grainBtn" class="'+(ui.grain?"on":"")+'">粒の質感 '+(ui.grain?"オン":"オフ")+"</button></div>";
   body.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{ui.theme=+b.dataset.theme;saveUi();applyUi();renderSettings();});
   $("grainBtn").onclick=()=>{ui.grain=!ui.grain;saveUi();applyUi();renderSettings();};}
@@ -1357,12 +1378,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.13（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.14（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.13 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.14 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
