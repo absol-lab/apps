@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#23282B">
+<meta name="app-version" content="1.18">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
 <style>
 /* UI v1.10 移植台帳: 母体は33RPM v3.340 (~/workspace/music-standalone/index.html)。
@@ -49,7 +50,7 @@ header{position:relative;flex:none;background:var(--panel);color:var(--wfacetx);
 #conndot.on{background:#2e9e5b}#conndot.talk{background:#D99A16}#conndot.err{background:#c0392b}
 h1{font-size:16px;letter-spacing:.07em;margin:0;font-weight:400;white-space:nowrap}
 h1 .nagi{font-size:12px;margin-left:6px;color:#8a6408}
-#verBadge{font-size:11px;letter-spacing:.03em;color:var(--wfacesub);opacity:1;font-weight:400;white-space:nowrap;margin-right:2px;align-self:flex-end;padding-bottom:2px}
+#verBadge{font-size:13px;letter-spacing:.04em;color:var(--wfacetx);opacity:1;font-weight:400;white-space:nowrap;margin-right:2px;align-self:center}
 .hsp{flex:1}
 .iconbtn{position:relative;z-index:1;width:36px;height:33px;min-height:33px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none;display:flex;align-items:center;justify-content:center;background:var(--wface2);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow);padding:0;cursor:pointer}
 .iconbtn::after{content:"";position:absolute;inset:-7px -2px}
@@ -175,7 +176,7 @@ body[data-wtheme="1"],body[data-wtheme="7"]{background-image:repeating-linear-gr
 body[data-wtheme="1"].grain,body[data-wtheme="7"].grain{background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px),repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.22) 46px 47px,rgba(255,255,255,.06) 47px 48px),repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.16) 92px 93px,rgba(255,255,255,.04) 93px 94px);background-size:5px 5px,auto,auto}
 body[data-wtheme="1"] header{background:#23282B;background-image:none;box-shadow:inset 0 -1px 0 rgba(231,171,56,.45)}
 body[data-wtheme="7"] header{background:#565F67;background-image:none;color:#F2EEE4;box-shadow:inset 0 -1px 0 rgba(231,171,56,.45)}
-body[data-wtheme="7"] #verBadge{color:#E8E2D4}
+body[data-wtheme="7"] #verBadge{color:#FFFFFF}
 body[data-wtheme="1"] .iconbtn,body[data-wtheme="7"] .iconbtn{background:#2E353B;background-image:none;border-color:#9AA4AC #101416 #101416 #9AA4AC;box-shadow:inset 1px 1px 0 rgba(255,255,255,.18)}
 body[data-wtheme="1"] .hsub,body[data-wtheme="1"] h1 .nagi{color:#E7AB38}
 body[data-wtheme="7"] .hsub,body[data-wtheme="7"] h1 .nagi{color:#FFE5A0}
@@ -272,7 +273,7 @@ body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 </head>
 <body>
 <header><div class="hrow">
-<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span></div><div class="hsp"></div><span id="verBadge">v1.17</span>
+<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span></div><div class="hsp"></div><span id="verBadge">v1.18</span>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
 </div></header>
@@ -1220,7 +1221,7 @@ function showTab(name,opts){opts=opts||{};
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("setbtn").addEventListener("click",()=>{if(currentTab!=="settings")showTab("settings",{slide:true});else{openPanel=null;renderSettings();}});
 // update history / bell
-const HISTORY=[["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.18","版表示を大きく濃くして読みやすくした。開いた時に新しい版が出ていないか確認し、出ていたら1回だけ読み直す更新確認を追加（操作中は勝手に更新せず、読み直しは1回だけ）。"],["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1296,7 +1297,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>(THEME_NAME[ui.theme]||("パターン"+ui.theme))+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.17","panel"],
+        ["about","このアプリについて",()=>"v1.18","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1413,12 +1414,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.17（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.18（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.17 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.18 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
@@ -1487,6 +1488,37 @@ function buildPanel(kind,body){
 })();
 renderSettings();
 
+</script>
+<script>
+/* 更新確認 v1.18: 開いた時だけ最新版を確認し、新しければ1回だけ読み直す。
+   操作が始まっていたら読み直さない。同じ版への読み直しはsessionStorageで1回に制限し、
+   取得失敗・版が読めない場合は何もしない（無限ループ防止）。 */
+(function(){
+  var cur=(document.querySelector('meta[name="app-version"]')||{}).content||"";
+  if(!cur||location.protocol.indexOf("http")!==0)return;
+  var interacted=false;
+  ["pointerdown","keydown"].forEach(function(t){addEventListener(t,function(){interacted=true;},{once:true,capture:true});});
+  function newer(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);
+    for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;}
+  var startedAt=Date.now();
+  var url=location.pathname+"?update-check="+startedAt;
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},4000):null;
+  fetch(url,{cache:"no-store",credentials:"same-origin",signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(!r.ok)throw new Error("http "+r.status);return r.text();
+  }).then(function(html){
+    if(timer)clearTimeout(timer);
+    var m=html.match(/<meta name="app-version" content="([0-9.]+)">/);
+    if(!m||!newer(m[1],cur))return;
+    if(interacted||Date.now()-startedAt>4000)return;
+    if(document.body.dataset.state==="talk"||document.body.dataset.state==="on")return;
+    var key="nagi.updateReloadedFor";
+    try{if(sessionStorage.getItem(key)===m[1])return;sessionStorage.setItem(key,m[1]);}
+    catch(e){ if(new URLSearchParams(location.search).get("v")===m[1])return; }
+    location.replace(location.pathname+"?v="+m[1]+location.hash);
+  }).catch(function(){if(timer)clearTimeout(timer);});
+  window.__nagiUpdateCheck={current:cur,newer:newer};
+})();
 </script>
 </body>
 </html>
