@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>N.A.G.I.</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="N.A.G.I.">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,27 +32,33 @@ html,body{height:100%}
 html{background:var(--bg)}
 body{margin:0;font-family:var(--wfont);background:var(--bg);color:var(--tx);font-size:calc(15px*var(--fscale));line-height:1.55;-webkit-font-smoothing:none;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 body.grain{background-image:radial-gradient(rgba(25,10,5,.16) 1px,transparent 1.2px);background-size:5px 5px;background-attachment:fixed}
-/* ヘッダー v1.15鮮明化: Arcanum header.topは地色ベタ・通常アンチエイリアス。DotGothic16は単一ウェイトのため合成太字(700)をやめ、金属グラデーションを文字の下から外し、版表示の半透明をやめた。寸法はv1.13維持。
-   v1.13: Arcanum型（zukan unified header.top/.toprow/.appname/#syncdot/.txtbtn）寸法移植。ロゴ16px・ドット8px・gap5・padding10・下線1px・ボタン見た目小/当たり48px。色帯なし、地はpanelでwin95世界観維持。ドットは同期でなく会話接続状態。 */
-header{position:relative;flex:none;background:var(--panel);color:var(--wfacetx);border-bottom:1px solid var(--wdark);padding:calc(env(safe-area-inset-top) + 4px) 10px 4px;z-index:20;-webkit-font-smoothing:antialiased;font-synthesis:none;text-rendering:optimizeLegibility}
-.hrow{display:flex;align-items:center;gap:5px;max-width:560px;margin:0 auto;min-height:40px}
-.brand{display:flex;flex-direction:column;justify-content:center;flex:none;line-height:1.25}
-.brandrow{display:flex;align-items:center;gap:5px}
-.hsub{font-size:10px;letter-spacing:.14em;color:#8a6408;font-weight:400;white-space:nowrap}
-#conndot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:3px;background:#888;border:1px solid rgba(0,0,0,.55);flex:none}
+/* ヘッダー v1.16: Arcanum header.top/.toprow と同じ位置・1行配置。
+   Arcanum実測(1179x2556スクショ): ヘッダー帯 約50〜95pt、ロゴ・ドット・金字が同じ行、
+   版表示は下寄せ、ベル・歯車36x33px、左右余白10px。ソース .toprow は
+   padding:calc(safe-area-inset-top + 10px) 10px 4px / gap5 / align-items:center。
+   ボケの真因: 本文は -webkit-font-smoothing:none でDotGothic16がドット絵として
+   くっきり描かれるのに、ヘッダーだけ antialiased で小さい文字・白文字が
+   灰色に滲んでいた(v1.15の指定が逆だった)。アイコンも通常縮小で滲んでいた。
+   1行化に伴い金字の字間は.14em→.06em(393px幅に収めるため、批評で約4-10px超過を指摘)。
+   ヘッダーも本文と同じ none に統一し、アイコンも本文タブと同じ pixelated 縮小にする。 */
+header{position:relative;flex:none;background:var(--panel);color:var(--wfacetx);border-bottom:1px solid var(--wdark);padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 4px;z-index:20;-webkit-font-smoothing:none;font-synthesis:none}
+.hrow{display:flex;align-items:center;gap:5px;max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:5px;flex:none;min-width:0;line-height:1.25}
+.hsub{font-size:10px;letter-spacing:.06em;color:#8a6408;font-weight:400;white-space:nowrap}
+#conndot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:3px;background:#888;flex:none}
 #conndot.on{background:#2e9e5b}#conndot.talk{background:#D99A16}#conndot.err{background:#c0392b}
 h1{font-size:16px;letter-spacing:.07em;margin:0;font-weight:400;white-space:nowrap}
 h1 .nagi{font-size:12px;margin-left:6px;color:#8a6408}
-#verBadge{font-size:11px;letter-spacing:.03em;color:var(--wfacesub);opacity:1;font-weight:400;white-space:nowrap;margin-right:2px}
+#verBadge{font-size:11px;letter-spacing:.03em;color:var(--wfacesub);opacity:1;font-weight:400;white-space:nowrap;margin-right:2px;align-self:flex-end;padding-bottom:2px}
 .hsp{flex:1}
-.iconbtn{position:relative;z-index:1;width:36px;height:36px;min-height:36px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none;display:flex;align-items:center;justify-content:center;background:var(--wface2);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow);padding:0;cursor:pointer}
-.iconbtn::after{content:"";position:absolute;inset:-6px}
+.iconbtn{position:relative;z-index:1;width:36px;height:33px;min-height:33px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;flex:none;display:flex;align-items:center;justify-content:center;background:var(--wface2);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow);padding:0;cursor:pointer}
+.iconbtn::after{content:"";position:absolute;inset:-7px -2px}
 .iconbtn:active{border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
 .win95-icon{width:26px;height:26px;image-rendering:pixelated;display:block}
-.iconbtn .win95-icon{width:20px;height:20px;image-rendering:auto}
+.iconbtn .win95-icon{width:20px;height:20px;image-rendering:pixelated}
 .iconbtn .win95-icon,#bellbdg{pointer-events:none}
 .iconbtn.on{background:var(--wnav);color:var(--wnavtx);border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
-#bellbdg{position:absolute;top:1px;right:1px;background:var(--wbadge);color:var(--wbadgetx);font-size:10px;font-weight:400;min-width:15px;height:15px;line-height:15px;text-align:center;border:1px solid var(--wdark);display:none;z-index:2}
+#bellbdg{position:absolute;top:-5px;right:-5px;background:var(--wbadge);color:var(--wbadgetx);font-size:10px;font-weight:400;min-width:17px;height:17px;line-height:17px;text-align:center;border:1px solid var(--wdark);display:none;z-index:2}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:560px;margin:0 auto;padding:10px 10px 16px}
 .tabpage{display:none}.tabpage.on{display:block}
 .secttl{background:var(--wtitle);color:var(--wtitletx);font-weight:700;letter-spacing:.12em;padding:3px 8px;border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight);margin:12px 0 8px;font-size:14px}
@@ -138,7 +145,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:30px;background:var(--wfac
 #nav button.on{background:var(--wnav);color:var(--wnavtx);border-color:var(--wdark) var(--whi) var(--whi) var(--wdark);box-shadow:inset 1px 1px 0 var(--wshadow)}
 #bellwrap{position:fixed;inset:0;background:rgba(25,10,5,.55);z-index:50;display:none}
 #bellwrap.on{display:block}
-#bellpage{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);bottom:calc(env(safe-area-inset-bottom) + 76px);max-width:544px;margin:0 auto;background:var(--panel);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),3px 3px 0 rgba(0,0,0,.45);display:flex;flex-direction:column}
+#bellpage{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 52px);bottom:calc(env(safe-area-inset-bottom) + 76px);max-width:544px;margin:0 auto;background:var(--panel);color:var(--wfacetx);border:1px solid;border-color:var(--whi) var(--wdark) var(--wdark) var(--whi);box-shadow:inset 1px 1px 0 var(--wlight),3px 3px 0 rgba(0,0,0,.45);display:flex;flex-direction:column}
 #bellpage .secttl{margin:0;flex:none}
 #histList{flex:1;min-height:0;overflow-y:auto}
 .bellfoot{flex:none;display:flex;gap:8px;padding:10px;border-top:1px solid var(--wdark)}
@@ -164,6 +171,7 @@ body[data-wtheme="7"] header{background:#565F67;background-image:none;color:#F2E
 body[data-wtheme="7"] #verBadge{color:#E8E2D4}
 body[data-wtheme="1"] .iconbtn,body[data-wtheme="7"] .iconbtn{background:#2E353B;background-image:none;border-color:#9AA4AC #101416 #101416 #9AA4AC;box-shadow:inset 1px 1px 0 rgba(255,255,255,.18)}
 body[data-wtheme="1"] .hsub,body[data-wtheme="1"] h1 .nagi{color:#E7AB38}
+body[data-wtheme="7"] .hsub,body[data-wtheme="7"] h1 .nagi{color:#FFE5A0}
 body[data-wtheme="1"] .card,body[data-wtheme="1"] .setgroup,body[data-wtheme="1"] .checkrow,body[data-wtheme="1"] .memoitem,body[data-wtheme="1"] #mediaNotice,body[data-wtheme="1"] #passPanel,body[data-wtheme="1"] #bellpage,body[data-wtheme="1"] .job{background-image:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 40%,rgba(0,0,0,.16));box-shadow:inset 1px 1px 0 var(--wlight),inset -1px -1px 0 var(--wshadow)}
 body[data-wtheme="7"] .card,body[data-wtheme="7"] .setgroup,body[data-wtheme="7"] .checkrow,body[data-wtheme="7"] .memoitem,body[data-wtheme="7"] #mediaNotice,body[data-wtheme="7"] #passPanel,body[data-wtheme="7"] #bellpage,body[data-wtheme="7"] .job{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 40%,rgba(0,0,0,.10));box-shadow:inset 1px 1px 0 var(--whi),inset -1px -1px 0 var(--wshadow)}
 body[data-wtheme="1"] button,body[data-wtheme="7"] button{background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.05) 48%,rgba(0,0,0,.16) 52%,rgba(0,0,0,.05))}
@@ -257,7 +265,7 @@ body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 </head>
 <body>
 <header><div class="hrow">
-<div class="brand"><div class="brandrow"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span></div><div class="hsub">NEED ANYTHING? GOT IT.</div></div><div class="hsp"></div><span id="verBadge">v1.15</span>
+<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span></div><div class="hsp"></div><span id="verBadge">v1.16</span>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
 </div></header>
@@ -1193,7 +1201,7 @@ function showTab(name){document.querySelectorAll(".tabpage").forEach(p=>p.classL
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("setbtn").addEventListener("click",()=>showTab("settings"));
 // update history / bell
-const HISTORY=[["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1269,7 +1277,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>(THEME_NAME[ui.theme]||("パターン"+ui.theme))+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.15","panel"],
+        ["about","このアプリについて",()=>"v1.16","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1382,12 +1390,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.15（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.16（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.15 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.16 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
