@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2E353B">
-<meta name="app-version" content="1.23">
+<meta name="app-version" content="1.24">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
 <style>
 /* UI v1.10 移植台帳: 母体は33RPM v3.340 (~/workspace/music-standalone/index.html)。
@@ -235,6 +235,58 @@ body[data-wtheme="1"] #nagiLight,body[data-wtheme="7"] #nagiLight{background:rep
 body[data-wtheme="1"] #nagiLight .core,body[data-wtheme="7"] #nagiLight .core{background:repeating-conic-gradient(#E7AB38 0% 25%,#B38A00 0% 50%) 0 0/6px 6px;filter:drop-shadow(0 0 14px rgba(231,171,56,.55))}
 body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 #passPanel{display:none;background:var(--panel);color:var(--wfacetx);border:1px solid var(--wdark);box-shadow:inset 1px 1px 0 var(--wlight);padding:10px;margin:10px 0 0}#passPanel.show{display:block}#passPanel p{margin:0 0 8px;font-size:13px;line-height:1.6}#passPanel .row{margin:0}#passInput{flex:2;min-width:0}#passSaveBtn{flex:1}
+
+/* モデルタイムライン v1.24: ai-timeline/index.html の型を移植し、色はN.A.G.I.テーマ変数へ */
+.tl-lead{color:var(--sub);font-size:13px;line-height:1.8;margin:2px 2px 12px}
+.tl-lead b{color:var(--tx)}
+.tl-search{width:100%;font-size:16px;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--tx);outline:none;font-family:inherit}
+.tl-search:focus{border-color:var(--acc)}
+.tl-seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:12px 0;width:max-content}
+.tl-seg button{border:0;background:transparent;color:var(--sub);font-size:13px;padding:6px 16px;border-radius:999px;cursor:pointer;-webkit-touch-callout:none;user-select:none;font-family:inherit;min-height:0;box-shadow:none}
+.tl-seg button.on{background:var(--acc);color:#191204;font-weight:700}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl-grid>*{min-width:0}
+.tl-gcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;cursor:pointer;text-align:left;color:var(--tx);width:100%;-webkit-touch-callout:none;user-select:none;transition:transform .12s,border-color .12s;font-family:inherit;box-shadow:none}
+.tl-gcard:active{transform:scale(.98);border-color:var(--acc)}
+.tl-gcard .ring{width:52px;height:52px;margin-bottom:10px}
+.tl-gcard h2{font-size:clamp(14px,4.4vw,18px);margin:0 0 4px;font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+.tl-gcard .desc{color:var(--sub);font-size:12px;line-height:1.6;min-height:38px}
+.tl-gcard .meta{overflow-wrap:anywhere;margin-top:10px;border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--sub);line-height:1.7}
+.tl-gcard .front{color:var(--acc);font-weight:700}
+#tab-timeline.sz-s .tl-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}#tab-timeline.sz-s .tl-gcard{padding:10px}#tab-timeline.sz-s .tl-gcard .desc{display:none}#tab-timeline.sz-s .tl-gcard h2{font-size:14px}#tab-timeline.sz-s .tl-gcard .ring{width:34px;height:34px}
+#tab-timeline.sz-l .tl-grid{grid-template-columns:1fr}#tab-timeline.sz-l .tl-gcard h2{font-size:22px}
+.tl-back{border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;-webkit-touch-callout:none;user-select:none;margin-bottom:14px;font-family:inherit;min-height:0;box-shadow:none}
+.tl-dtitle{font-size:27px;margin:0;font-weight:700}
+.tl-ddesc{color:var(--sub);font-size:13px;margin:6px 0 4px;line-height:1.7}
+.tl-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.tl-pills::-webkit-scrollbar{display:none}
+.tl-pill{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;-webkit-touch-callout:none;user-select:none;font-family:inherit;min-height:0;box-shadow:none}
+.tl-pill.on{background:var(--acc);color:#191204;border-color:var(--acc);font-weight:700}
+.tl-fhead{color:var(--acc);font-size:11px;letter-spacing:.3em;margin:20px 2px 10px}
+.tl-tl{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid var(--line)}
+.tl-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.tl-card::before{content:"";position:absolute;left:-29px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--sub)}
+.tl-card.frontier{border-color:var(--acc)}
+.tl-card.frontier::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px var(--acc)}
+.tl-date{color:var(--sub);font-size:12px;letter-spacing:.08em}
+.tl-card h3{font-size:19px;margin:3px 0 2px;font-weight:700;line-height:1.4}
+.tl-maker{color:var(--acc);font-size:12px;margin-bottom:7px}
+.tl-what{font-size:14px;line-height:1.75}
+.tl-shoma{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.tl-shoma b{color:var(--tx);font-weight:600}
+.tl-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tl-chip{font-size:11px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--sub)}
+.tl-chip.frontier{background:var(--acc);color:#191204;border-color:var(--acc);font-weight:700}
+.tl-chip.free{color:#7fc97f}.tl-chip.local{color:#7fa8d9}.tl-chip.ended{color:#ff6a55}
+.tl-year{color:var(--acc);font-size:20px;margin:22px 0 12px -22px;padding-left:22px;position:relative;font-weight:700}
+.tl-plan{background:var(--panel);border:1px dashed var(--acc);border-radius:18px;padding:16px;margin-top:26px}
+.tl-plan h2{font-size:17px;margin:0 0 10px;color:var(--acc)}
+.tl-plan li{font-size:13.5px;line-height:1.9;color:var(--tx)}
+.tl-plan ul{margin:0;padding-left:20px}
+.tl-src{margin-top:26px;color:var(--sub);font-size:12px;line-height:2}
+.tl-src a{color:var(--acc);text-decoration:none}
+.tl-empty{color:var(--sub);text-align:center;padding:40px 0;font-size:14px}
+.tl-hide{display:none}
+#nav .tl-navring{width:30px;height:30px;display:block}
 </style>
 <script>
 /* クリック音 v1.10: Damplow正本（~/workspace/shared-click-sound/）と全く同じ素材・鳴る条件。
@@ -314,7 +366,7 @@ body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 </head>
 <body>
 <header><div class="hrow">
-<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span><span class="topcount" id="topcount" title="未同期の件数"></span></div><div class="hsp"></div><span id="verBadge">v1.23</span>
+<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span><span class="topcount" id="topcount" title="未同期の件数"></span></div><div class="hsp"></div><span id="verBadge">v1.24</span>
 <button type="button" id="boxbtn" class="iconbtn" aria-label="メモ" title="メモ"><img class="win95-icon" data-icon="box" alt="" aria-hidden="true" draggable="false"></button>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
@@ -372,6 +424,29 @@ N.A.G.I.は凪。Not A Great Intelligence（大した知能じゃない）、Nee
 <div class="searchrow"><input id="memoSearch" type="search" placeholder="メモを検索" aria-label="メモを検索"></div>
 <div id="memoList"></div>
 </section>
+
+<section id="tab-timeline" class="tabpage">
+<div class="secttl">モデルタイムライン</div>
+<div id="tl-top">
+<p class="tl-lead">研究所から1年遅れた世界ではなく、<b>今の最先端</b>を見るための年表。<br>ジャンルのカードを押すと、最先端モデルから過去まで辿れます。<br><span id="tl-upd"></span> 時点</p>
+<input class="tl-search" id="tl-q" type="search" placeholder="モデル名で検索（例：Sora、Fable、SAM）" aria-label="モデル名で検索">
+<div class="tl-seg" id="tl-seg"><button data-sz="l">大</button><button data-sz="m" class="on">中</button><button data-sz="s">小</button></div>
+<div class="tl-grid" id="tl-grid"></div>
+<div id="tl-results"></div>
+<div class="tl-plan"><h2>更新予定</h2><ul id="tl-plan"></ul></div>
+<div class="tl-src" id="tl-src"></div>
+</div>
+<div id="tl-detail" class="tl-hide">
+<button class="tl-back" id="tl-back">← ジャンル一覧</button>
+<h2 class="tl-dtitle" id="tl-dtitle"></h2><p class="tl-ddesc" id="tl-ddesc"></p>
+<div class="tl-pills" id="tl-filters">
+<button class="tl-pill on" data-f="all">全部</button><button class="tl-pill" data-f="frontier">最先端だけ</button>
+<button class="tl-pill" data-f="free">無料で使える</button><button class="tl-pill" data-f="local">ローカル可</button>
+<button class="tl-pill" data-f="paid">課金</button><button class="tl-pill" data-f="ended">終了したもの</button>
+<button class="tl-pill" id="tl-sort">新しい順 ↓</button></div>
+<div id="tl-list"></div>
+</div>
+</section>
 <section id="tab-settings" class="tabpage">
 <div id="setHome">
 <div class="secttl">設定</div>
@@ -394,6 +469,7 @@ N.A.G.I.は凪。Not A Great Intelligence（大した知能じゃない）、Nee
 <button data-tab="talk" class="on"><img class="win95-icon" data-icon="talk" alt="" aria-hidden="true">Talk</button>
 <button data-tab="transcript"><img class="win95-icon" data-icon="list" alt="" aria-hidden="true">文字起こし</button>
 <button data-tab="memo"><img class="win95-icon" data-icon="memo" alt="" aria-hidden="true">メモ</button>
+<button data-tab="timeline"><svg class="tl-navring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#d9a441" stroke-width="5" opacity=".55"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e8b45a" stroke-width="9" stroke-dasharray="14 8"/><circle cx="50" cy="50" r="15" fill="#ffd97a"/></svg>年表</button>
 </nav>
 <div id="devlog" style="display:none"></div>
 <script>
@@ -1265,7 +1341,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
 $("boxbtn").addEventListener("click",()=>showTab("memo"));
 $("setbtn").addEventListener("click",()=>{if(currentTab!=="settings")showTab("settings",{slide:true});else{openPanel=null;renderSettings();}});
 // update history / bell
-const HISTORY=[["v1.23","タイトル行もアプリカラーに。銀灰だったヘッダー行の地をガンメタル（質感テーマに追随）にし、文字はアイボリー、金字は金の光のまま読みやすく調整。形・寸法・丸と版の位置はDamplow統一のまま、銀灰はボタン3つだけに残した。"],["v1.22","上の帯の色の真因を修理。iOS26以降は帯の色指定を無視して画面上端の要素の背景色を拾うため、ヘッダー要素自体の背景をアプリカラーのガンメタルにし、銀灰は内側の行だけに移した（33RPMで実測された形）。行の位置・寸法はそのまま。ショートカットの再追加は不要。"],["v1.21","ヘッダーをDamplow v7.519と統一。上の帯を銀灰からアプリカラーのガンメタルにし、タイトル・丸・副題・件数・版・ボタンの並びと余白をDamplowと同じに。マイク・カメラ許可を保つためSafariで開く形は維持し、帯はページ内でもアプリカラーで塗る形にした。"],["v1.20","ヘッダーの位置を下げた。実機でヘッダー全体がぼやけていたのは、ステータスバー直下の約33ptにiOSのブラーが被る帯があり、ヘッダーがその中に入っていたため。安全領域が0の時も最低38px下げてブラー帯の下に置く形にし、金字サブタイトルも途中で切れないよう字間と大きさを詰めた。"],["v1.19","ヘッダーをDamplow v7.518の形に統一。銀灰の帯にロゴ・接続ドット・金字・未同期件数・版表示、右に箱（メモ）・ベル・歯車の四角いベベルボタン。小さい文字の描き方もDamplowと同じにしてボケを解消。表示領域への枠追加はしていない。"],["v1.18","版表示を大きく濃くして読みやすくした。開いた時に新しい版が出ていないか確認し、出ていたら1回だけ読み直す更新確認を追加（操作中は勝手に更新せず、読み直しは1回だけ）。"],["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.24","モデルタイムラインをN.A.G.I.内の1画面へ移した。下部タブに「年表」を追加し、ジャンル9つ・モデル135件の年表（検索・絞り込み・大きさ切替つき）をそのまま移植。ジャンル詳細は左スワイプで一覧へ戻れる。単独アプリ版は残してあるが、今後はこちらの年表が正。ショートカットの再追加は不要。"],["v1.23","タイトル行もアプリカラーに。銀灰だったヘッダー行の地をガンメタル（質感テーマに追随）にし、文字はアイボリー、金字は金の光のまま読みやすく調整。形・寸法・丸と版の位置はDamplow統一のまま、銀灰はボタン3つだけに残した。"],["v1.22","上の帯の色の真因を修理。iOS26以降は帯の色指定を無視して画面上端の要素の背景色を拾うため、ヘッダー要素自体の背景をアプリカラーのガンメタルにし、銀灰は内側の行だけに移した（33RPMで実測された形）。行の位置・寸法はそのまま。ショートカットの再追加は不要。"],["v1.21","ヘッダーをDamplow v7.519と統一。上の帯を銀灰からアプリカラーのガンメタルにし、タイトル・丸・副題・件数・版・ボタンの並びと余白をDamplowと同じに。マイク・カメラ許可を保つためSafariで開く形は維持し、帯はページ内でもアプリカラーで塗る形にした。"],["v1.20","ヘッダーの位置を下げた。実機でヘッダー全体がぼやけていたのは、ステータスバー直下の約33ptにiOSのブラーが被る帯があり、ヘッダーがその中に入っていたため。安全領域が0の時も最低38px下げてブラー帯の下に置く形にし、金字サブタイトルも途中で切れないよう字間と大きさを詰めた。"],["v1.19","ヘッダーをDamplow v7.518の形に統一。銀灰の帯にロゴ・接続ドット・金字・未同期件数・版表示、右に箱（メモ）・ベル・歯車の四角いベベルボタン。小さい文字の描き方もDamplowと同じにしてボケを解消。表示領域への枠追加はしていない。"],["v1.18","版表示を大きく濃くして読みやすくした。開いた時に新しい版が出ていないか確認し、出ていたら1回だけ読み直す更新確認を追加（操作中は勝手に更新せず、読み直しは1回だけ）。"],["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1342,7 +1418,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>(THEME_NAME[ui.theme]||("パターン"+ui.theme))+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.23","panel"],
+        ["about","このアプリについて",()=>"v1.24","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1459,12 +1535,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.23（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.24（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.23 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.24 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
@@ -1476,6 +1552,7 @@ function buildPanel(kind,body){
   if(currentTab==="settings"&&subKind)return{el:$("setSub"),back:()=>{openPanel=null;renderSettings();restoreScroll("settings");}};
   if(currentTab==="settings"&&openPanel)return{el:$("tab-settings"),back:()=>{openPanel=null;renderSettings();}};
   if(currentTab==="settings"&&settingsOrigin)return{el:$("tab-settings"),back:()=>{const o=settingsOrigin;showTab(o);}};
+  if(currentTab==="timeline"&&window.__tlDetailOpen)return{el:$("tl-detail"),back:()=>window.__tlBack()};
   return null;};
  const blocked=t=>{ // スライダー・入力・横スクロール部品が優先
   if(!t||!t.closest)return true;
@@ -1533,6 +1610,1761 @@ function buildPanel(kind,body){
 })();
 renderSettings();
 
+</script>
+
+<script>
+/* モデルタイムライン v1.24: ai-timeline/index.html のデータと描画を移植（135モデル・9ジャンル）。
+   元の単独アプリ apps/ai-timeline/ は残す。ここが今後の正。 */
+(function(){
+const TL_DATA={
+ "fields": [
+  {
+   "desc": "考える・書く・話す頭脳そのもの",
+   "id": "llm",
+   "label": "言語AI"
+  },
+  {
+   "desc": "絵を作る・直す",
+   "id": "image",
+   "label": "画像AI"
+  },
+  {
+   "desc": "映像と音を作る",
+   "id": "video",
+   "label": "動画AI"
+  },
+  {
+   "id": "anim",
+   "label": "アニメーションAI",
+   "desc": "キャラを動かす・演技を移す"
+  },
+  {
+   "desc": "聞く・喋る・会話する",
+   "id": "voice",
+   "label": "音声AI"
+  },
+  {
+   "desc": "曲を作る",
+   "id": "music",
+   "label": "音楽AI"
+  },
+  {
+   "desc": "立体・人体を作る",
+   "id": "3d",
+   "label": "3DAI"
+  },
+  {
+   "desc": "自分で作業を進める",
+   "id": "agent",
+   "label": "コード・エージェント"
+  },
+  {
+   "desc": "重みを落として自分の機械で動かす",
+   "id": "open",
+   "label": "オープン・ローカル"
+  }
+ ],
+ "models": [
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2018-06",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-1",
+   "s": "研究発表のみ",
+   "w": "最初のGPT。文章の続きを予測する形の始まり"
+  },
+  {
+   "a": [
+    "local"
+   ],
+   "d": "2019-02",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-2",
+   "s": "重み公開済み",
+   "w": "文章生成が急に上手くなり、悪用懸念で段階公開になった"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2020-06",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-3",
+   "s": "APIは終了",
+   "w": "例を見せるだけで仕事をこなす（few-shot）ことが分かった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2022-11-30",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "ChatGPT（GPT-3.5）",
+   "s": "後継が無料枠で使える",
+   "w": "無料の会話AI。2か月で月間1億人規模に広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-03-14",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-4",
+   "s": "ChatGPT有料枠",
+   "w": "画像入力と推論が跳ね上がり、当時の基準になった"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-03-14",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 1",
+   "s": "後継へ移行",
+   "w": "憲法AIで育てた最初のClaude。GPT-4と同日発表"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-12-06",
+   "f": "llm",
+   "m": "Google DeepMind",
+   "n": "Gemini 1.0",
+   "s": "後継へ移行",
+   "w": "最初から文章・画像・音を一緒に扱う設計"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-03-04",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 3",
+   "s": "無料枠は後継Sonnet系",
+   "w": "Opus/Sonnet/Haikuの3段階。GPT-4超えを公表"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-05-13",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-4o",
+   "s": "無料枠で後継が使える",
+   "w": "文章・画像・音声を1つのモデルで。無料開放が進んだ"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-09-12",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "o1 preview",
+   "s": "推論は今の主力に統合",
+   "w": "答える前に長く考える推論モデル"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "llm",
+   "m": "DeepSeek",
+   "n": "DeepSeek-R1",
+   "s": "重み公開・API安価",
+   "w": "推論モデルをオープン公開し、安く作れることを示した"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-02-24",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 3.7 Sonnet",
+   "s": "有料枠",
+   "w": "考える/考えないを切り替える混成型。Claude Code同時開始"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-03-25",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 2.5",
+   "s": "無料枠あり",
+   "w": "推論と長文脈で首位争いに戻った"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-05-22",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude 4",
+   "s": "有料枠",
+   "w": "長時間の自律作業（エージェント）向けに寄せた"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08-07",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-5",
+   "s": "無料枠あり・上限あり",
+   "w": "考える機能を内蔵した1つのシステムに統合"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-11-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 3",
+   "s": "無料枠あり",
+   "w": "推論・コード・エージェントで再び首位級"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04-16",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Opus 4.7",
+   "s": "有料枠",
+   "w": "Opus 4.6から6週間で更新。更新速度自体が加速"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04",
+   "f": "llm",
+   "m": "Meta",
+   "n": "Muse Spark",
+   "s": "このアプリの頭脳系",
+   "w": "Llamaの後継としてMetaがMuse系へ移行"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-06-09",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Fable 5 / Mythos 5",
+   "s": "有料枠・利用枠に上限",
+   "w": "Fableという最上位区分が登場"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-07",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-5.6",
+   "s": "有料枠",
+   "w": "GPT-6直前の世代"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-04",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6 Astra",
+   "s": "Plus以上",
+   "w": "GPT-6世代の開始。Astraが最上位の名前になった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-22",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Opus 5.5",
+   "s": "有料枠",
+   "w": "日常の重い作業の推奨枠。API $4/$20（約640円/約3,200円）/100万トークン"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-09-28",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Sonnet 5.5",
+   "s": "有料枠",
+   "w": "速さと知能の釣り合い枠。100万トークン文脈"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-09",
+   "f": "llm",
+   "m": "Anthropic",
+   "n": "Claude Fable 5.2",
+   "s": "有料枠・上限あり。しょうもないことで使わない約束の対象",
+   "w": "独立指標で首位（65）。難しい長期作業向け最上位"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-10",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Carbon",
+   "s": "Google AI Ultra",
+   "w": "Google最強枠。科学・工学・エージェント向け"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-11-17",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6.2 Astra / Sol",
+   "s": "Plus以上。24日で次が出た",
+   "w": "Astra最上位とSol日常枠の対"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Neon",
+   "s": "Google AI Pro/Ultra",
+   "w": "性能・速さ・料金の釣り合い枠。独立指標62"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-11-12",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini 4 Hydrogen",
+   "s": "無料枠あり",
+   "w": "速い日常枠。無料の人にも自動選択で回ることがある"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-11",
+   "f": "llm",
+   "m": "OpenAI",
+   "n": "GPT-6.3 Astra",
+   "s": "ChatGPT Plus課金済みだが2026-12-20確認時点で選択肢に出ていなかった",
+   "w": "音声と動画をそのまま理解。持続モードで最大24時間作業。独立指標64",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "llm",
+   "m": "Google",
+   "n": "Gemini Helium",
+   "s": "Gemini無料枠・API無料枠で試せる",
+   "w": "Hydrogen級の性能で出力トークン40%以上削減。無料枠あり"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2021-01",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E / CLIP",
+   "s": "研究発表",
+   "w": "文章から絵を作る考え方が表に出た"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2022-04",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E 2",
+   "s": "2026-05にAPI終了",
+   "w": "一文から写真級の絵"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2022-07",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney（公開β）",
+   "s": "有料のみ",
+   "w": "Discordで誰でもAI絵を作れるようになった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2022-08-22",
+   "f": "image",
+   "m": "Stability AIほか",
+   "n": "Stable Diffusion",
+   "s": "ローカル可・Kaggleでも可",
+   "w": "重み無料公開。家庭用GPUで動く絵生成が広がった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-07",
+   "f": "image",
+   "m": "Stability AI",
+   "n": "SDXL",
+   "s": "ローカル可",
+   "w": "1024px標準のオープン絵モデル"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2023-09",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "DALL-E 3",
+   "s": "2026-05にAPI終了",
+   "w": "指示の聞き分けが大幅改善。ChatGPT内蔵"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-12",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney v6",
+   "s": "有料のみ",
+   "w": "画質の大きな跳躍"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-08-01",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX.1",
+   "s": "SchnellはApache 2.0",
+   "w": "Stable Diffusion元チーム。文字と手が上手いオープン系"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-10-22",
+   "f": "image",
+   "m": "Stability AI",
+   "n": "Stable Diffusion 3.5",
+   "s": "ローカル可",
+   "w": "オープン系の主力だったが以後新版なし"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-03",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "GPT-4o画像生成 / GPT Image 1",
+   "s": "ChatGPT有料枠",
+   "w": "会話モデルの中で絵を作り直せるようになった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-04",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney V7",
+   "s": "有料のみ",
+   "w": "作風の統一と参照が強化"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana",
+   "s": "Gemini無料枠",
+   "w": "会話で直しながら顔を保つ編集が広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-11",
+   "f": "image",
+   "m": "Google / Black Forest Labs",
+   "n": "Nano Banana Pro / FLUX.2",
+   "s": "有料枠中心",
+   "w": "4K・文字・複数参照"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-02-26",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana 2",
+   "s": "Gemini枠",
+   "w": "文字描画と翻訳、14対象まで一貫性"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-04",
+   "f": "image",
+   "m": "Midjourney / OpenAI",
+   "n": "Midjourney V8.1 / GPT Image 2",
+   "s": "有料枠",
+   "w": "高速化と最大3840px"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-07-24",
+   "f": "image",
+   "m": "Midjourney",
+   "n": "Midjourney V8.2",
+   "s": "有料のみ",
+   "w": "参照系を1つの編集モデルに統合"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-10-15",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX 3 Image Klein",
+   "s": "Kaggle GPUで試せる見込み",
+   "w": "RTX 3090で動くオープン版。参照10枚・4K"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "image",
+   "m": "OpenAI",
+   "n": "GPT Image 2.6 Sunburst / Flare",
+   "s": "API約$0.21/枚（約34円）",
+   "w": "盲検評価で首位。参照16枚・透明背景・SVG",
+   "top": true
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "image",
+   "m": "ByteDance",
+   "n": "Seedream 5.5",
+   "s": "有料API",
+   "w": "絵を最大99層に分けて編集できる"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-03",
+   "f": "image",
+   "m": "Black Forest Labs",
+   "n": "FLUX 3.1 Image",
+   "s": "有料API",
+   "w": "最先端はAPIの向こう側、という形が固まった"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-08",
+   "f": "image",
+   "m": "Google",
+   "n": "Nano Banana 3",
+   "s": "Geminiアプリで無料（18歳以上）",
+   "w": "1対象ずつ直す精度。8K拡大・透明背景・レイヤー"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "image",
+   "m": "Meta",
+   "n": "Muse Image 2",
+   "s": "Muse内部で使える",
+   "w": "盲検で上位10位内。速い万能型"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2022-09",
+   "f": "video",
+   "m": "Meta / Google",
+   "n": "Make-A-Video / Imagen Video",
+   "s": "非公開",
+   "w": "文章から数秒の無音映像。研究段階"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2023-03",
+   "f": "video",
+   "m": "Runway",
+   "n": "Runway Gen-2",
+   "s": "後継へ移行",
+   "w": "一般が使える最初の文章→動画"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2024-02",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora（プレビュー）",
+   "s": "2026年に終了",
+   "w": "1分級の映像で期待値を一変させた。公開は10か月後"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-06",
+   "f": "video",
+   "m": "Kuaishou / Luma",
+   "n": "Kling / Luma Dream Machine",
+   "s": "無料枠あり",
+   "w": "一般利用でSora級に近づいた"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2024-12-09",
+   "f": "video",
+   "m": "OpenAI / Google",
+   "n": "Sora Turbo / Veo 2",
+   "s": "Soraは終了済み",
+   "w": "Sora一般公開。1080p・20秒"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-05-20",
+   "f": "video",
+   "m": "Google DeepMind",
+   "n": "Veo 3",
+   "s": "当初Ultra月$249.99（約40,000円）",
+   "w": "台詞・効果音・環境音まで一緒に生成。無音映像が古くなった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-07",
+   "f": "video",
+   "m": "Alibaba",
+   "n": "Wan 2.2",
+   "s": "Kaggle GPUで試せる見込み",
+   "w": "Apache 2.0公開。5B版は家庭用GPUで720p"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2025-09-30",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora 2",
+   "s": "2026-04-26終了",
+   "w": "同期した台詞と物理。同名の投稿アプリも開始"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-10-15",
+   "f": "video",
+   "m": "Google",
+   "n": "Veo 3.1",
+   "s": "有料枠",
+   "w": "音と物語の制御を強化。参照画像3枚"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-12-01",
+   "f": "video",
+   "m": "Runway",
+   "n": "Runway Gen-4.5",
+   "s": "有料枠",
+   "w": "重さ・勢いなど物理らしい動きで首位を主張"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-02",
+   "f": "video",
+   "m": "Kuaishou / ByteDance",
+   "n": "Kling 3.0 / Seedance 2.0",
+   "s": "有料枠中心",
+   "w": "15秒・多言語の音・複数カット"
+  },
+  {
+   "a": [
+    "ended"
+   ],
+   "d": "2026-03-24",
+   "f": "video",
+   "m": "OpenAI",
+   "n": "Sora終了発表",
+   "s": "APIも2026-09-24終了",
+   "w": "最先端でも製品は消える、という転換点"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-05-19",
+   "f": "video",
+   "m": "Google",
+   "n": "Gemini Omni Flash",
+   "s": "有料枠",
+   "w": "文章・画像・音・動画を入れて会話で直す編集型"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-07-31",
+   "f": "video",
+   "m": "ByteDance",
+   "n": "Seedance 2.5",
+   "s": "有料API",
+   "w": "30秒を一気に。参照は画像30・動画10・音10"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-10-15",
+   "f": "video",
+   "m": "Kuaishou",
+   "n": "Kling 4.0",
+   "s": "有料枠",
+   "w": "30秒・4K・HDR"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11",
+   "f": "video",
+   "m": "Google",
+   "n": "Gemini Omni 1.2 Flash",
+   "s": "有料枠",
+   "w": "15秒、全部作り直さず会話で直せる"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "video",
+   "m": "Kuaishou",
+   "n": "Kling 4.5 Preview",
+   "s": "プレビュー",
+   "w": "最大45秒"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "video",
+   "m": "Meta",
+   "n": "Muse Video 2",
+   "s": "Muse内部で使える。API換算$0.08/秒（約13円）",
+   "w": "盲検で首位。30秒・720p・音付き。参照画像20枚",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2022-09",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "Whisper",
+   "s": "ローカル可。faster-whisper導入済み",
+   "w": "文字起こしのオープン標準になった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2023",
+   "f": "voice",
+   "m": "ElevenLabs",
+   "n": "ElevenLabs 音声クローン",
+   "s": "無料枠あり",
+   "w": "短い録音から声を複製する形が広がった"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024-05",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "GPT-4o 音声",
+   "s": "後継へ移行",
+   "w": "聞いて話すを1モデルで"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025",
+   "f": "voice",
+   "m": "Google / OpenAI",
+   "n": "Gemini Live / GPT-Live系",
+   "s": "無料枠あり",
+   "w": "割り込みできる全二重の会話へ"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "voice",
+   "m": "ElevenLabs",
+   "n": "Eleven v4",
+   "s": "無料枠あり",
+   "w": "90言語以上、10秒録音でクローン"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "voice",
+   "m": "Cartesia",
+   "n": "Cartesia Sonic",
+   "s": "有料API",
+   "w": "最初の音まで約40ms。速さの最先端"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-12",
+   "f": "voice",
+   "m": "逆瀬川",
+   "n": "chibi-tts / chibi-yomi",
+   "s": "導入・採用済み（Damplow v7.450）",
+   "w": "合計約10MBでブラウザ内日本語合成。Apache 2.0"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-02",
+   "f": "voice",
+   "m": "Google",
+   "n": "Gemini 4 Live",
+   "s": "無料提供あり",
+   "w": "話し始めまで0.39秒。前世代より3倍以上速い"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-12-10",
+   "f": "voice",
+   "m": "Google",
+   "n": "Gemini Transcribe 1",
+   "s": "有料API・安価",
+   "w": "8時間録音の文字起こし。約$0.19/時（約30円）"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-12-17",
+   "f": "voice",
+   "m": "Anthropic",
+   "n": "Claude Quick Write",
+   "s": "Free含む全プラン（ベータ）",
+   "w": "どのアプリでも音声入力→整えた文章"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "voice",
+   "m": "OpenAI",
+   "n": "GPT-Live-1.2",
+   "s": "Plus/Pro。APIは映像付き約11円/分。課金判断は保留中",
+   "w": "カメラ映像を見ながら全二重会話。相づちと割り込みが自然",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023",
+   "f": "music",
+   "m": "Meta",
+   "n": "MusicGen",
+   "s": "重み公開",
+   "w": "文章から音楽のオープン研究モデル"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024-04",
+   "f": "music",
+   "m": "Udio",
+   "n": "Udio",
+   "s": "和解後にダウンロード停止",
+   "w": "歌もの生成の競争が始まった"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2024",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v4",
+   "s": "無料枠あり",
+   "w": "歌詞付きの曲を丸ごと作る形が定着"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2025-08-05",
+   "f": "music",
+   "m": "ElevenLabs",
+   "n": "Eleven Music",
+   "s": "無料枠あり",
+   "w": "ライセンス契約付きで商用しやすい音楽生成"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-02-18",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 3",
+   "s": "無料枠あり",
+   "w": "Geminiアプリで30秒曲"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-05",
+   "f": "music",
+   "m": "Stability AI",
+   "n": "Stable Audio 3",
+   "s": "ローカル可",
+   "w": "オープン重みの音楽生成"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026",
+   "f": "music",
+   "m": "ACE Studio系",
+   "n": "ACE-Step 1.5",
+   "s": "自分の機械で無料",
+   "w": "MIT公開。50言語以上の歌詞、最大10分"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-09-09",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v6",
+   "s": "無料はv6-mini。Pro月$10（約1,600円）",
+   "w": "ライセンス学習へ移行。旧モデルは全廃。盲検で首位級"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-09-11",
+   "f": "music",
+   "m": "ElevenLabs",
+   "n": "Eleven Music v2.5",
+   "s": "無料枠あり",
+   "w": "3秒〜5分、日本語含む歌唱"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 3.5",
+   "s": "Gemini無料枠",
+   "w": "Geminiで約3分。API約$0.08/曲（約13円）"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "music",
+   "m": "Suno",
+   "n": "Suno v6.1",
+   "s": "有料枠",
+   "w": "こもった音の改善、歌詞の発音と長尺の一貫性"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-15",
+   "f": "music",
+   "m": "Google",
+   "n": "Lyria 4",
+   "s": "Gemini生成系課金判断に含まれる",
+   "w": "最大5分、部分ごとに繰り返し直せる。API $0.10/回（約16円）",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-02",
+   "f": "3d",
+   "m": "VAST / Stability AI",
+   "n": "TripoSR",
+   "s": "Kaggleで試せる",
+   "w": "MIT公開。約6GBで画像→3D"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-12",
+   "f": "3d",
+   "m": "Microsoft",
+   "n": "TRELLIS",
+   "s": "Kaggle T4で試せる見込み",
+   "w": "MIT公開。画像1枚から質感付き3D。16GB級"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 2.0",
+   "s": "地域条件あり",
+   "w": "形6GB・質感16GB級のオープン系"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-03",
+   "f": "3d",
+   "m": "VAST",
+   "n": "TripoSG",
+   "s": "ローカル可",
+   "w": "1.5B・MIT。8GB級"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-06",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 2.1",
+   "s": "質感込みは重い",
+   "w": "オープン系の最新版のまま止まっている"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-11",
+   "f": "3d",
+   "m": "Meta",
+   "n": "SAM 3D Body / Objects",
+   "s": "申請承認済み・Kaggleで実働済み",
+   "w": "写真1枚から全身の形・骨格・表情数値。人体復元の本命"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025",
+   "f": "3d",
+   "m": "Microsoft",
+   "n": "TRELLIS.2",
+   "s": "Kaggle T4×2で要検証",
+   "w": "4B・MIT。PBR質感のGLB。公式24GB級"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-01",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 3.1",
+   "s": "Web無料生成あり",
+   "w": "最大8視点。ここから先は非公開API"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Meshy",
+   "n": "Meshy 7.1",
+   "s": "月100クレジット無料",
+   "w": "PBR質感と軽いメッシュの釣り合い"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Hyper3D",
+   "n": "Rodin Gen-2.5",
+   "s": "Creator月$30（約4,800円）",
+   "w": "高ポリ四角面、部品分割、8K質感"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Tripo AI",
+   "n": "Tripo H3.1",
+   "s": "有料枠",
+   "w": "速く綺麗なPBRメッシュ。費用対効果枠"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026",
+   "f": "3d",
+   "m": "Tencent",
+   "n": "Hunyuan3D 3.6",
+   "s": "有料API",
+   "w": "最大200万面・4K質感。細部の最先端だが重い",
+   "top": true
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2021",
+   "f": "agent",
+   "m": "GitHub / OpenAI",
+   "n": "GitHub Copilot",
+   "s": "月$10（約1,600円）から",
+   "w": "コード補完AIの始まり"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2024",
+   "f": "agent",
+   "m": "Anthropic / Cursor",
+   "n": "Claude 3.5 Sonnet + Cursor",
+   "s": "Cursorは後にGrok Buildへ改名",
+   "w": "AI前提の編集画面という形が定着"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025-02-24",
+   "f": "agent",
+   "m": "Anthropic",
+   "n": "Claude Code",
+   "s": "Claude Pro月$20（約3,200円）含む",
+   "w": "ターミナルで自分で作業を進める型"
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2025",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Codex",
+   "s": "Plus課金済みで使える",
+   "w": "ChatGPT全プランに含まれるコード担当"
+  },
+  {
+   "a": [
+    "free"
+   ],
+   "d": "2026-06-18",
+   "f": "agent",
+   "m": "Google",
+   "n": "Antigravity CLI",
+   "s": "無料枠あり",
+   "w": "Gemini CLIの無料個人利用が移行"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-11-17",
+   "f": "agent",
+   "m": "GitHub",
+   "n": "Copilot Fusion",
+   "s": "月$10（約1,600円）から",
+   "w": "複数モデルを振り分ける方式。Terminal-Bench 4.1で71.2%首位",
+   "top": true
+  },
+  {
+   "a": [
+    "paid"
+   ],
+   "d": "2026-11-30",
+   "f": "agent",
+   "m": "SpaceX / xAI",
+   "n": "Grok Build（旧Cursor）",
+   "s": "有料枠",
+   "w": "Cursor買収後に改名"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-10",
+   "f": "agent",
+   "m": "Anthropic",
+   "n": "Claude Duet",
+   "s": "Pro以上・追加料金なし",
+   "w": "メール・予定・文書を見て指示前に作業開始。150か国以上"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-11",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Codex + GPT-6.3 Astra",
+   "s": "Plus課金済み。選択肢表示は要再確認",
+   "w": "持続モードで数時間作業。Terminal-Bench 68.2%"
+  },
+  {
+   "a": [
+    "paid",
+    "frontier"
+   ],
+   "d": "2026-12-14",
+   "f": "agent",
+   "m": "OpenAI",
+   "n": "Skydive",
+   "s": "Pro/Business Premium・Macのみ。君のMacは画面破損で対象外",
+   "w": "声で頼むとMac画面を見て操作する"
+  },
+  {
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "d": "2026-12-16",
+   "f": "agent",
+   "m": "Google",
+   "n": "Gemini computer use（無料開放）",
+   "s": "無料・英語・段階提供",
+   "w": "Mac操作を無料ユーザーへ。日本含む段階提供"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-02-24",
+   "f": "open",
+   "m": "Meta",
+   "n": "LLaMA 1",
+   "s": "歴史枠",
+   "w": "研究用重みが漏れてオープン生態系の種になった"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2023-07-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 2",
+   "s": "ローカル可",
+   "w": "商用可のオープン重みが本格化"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-04-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 3",
+   "s": "ローカル可",
+   "w": "広く使われたオープン主力"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2024-07-23",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 3.1 405B",
+   "s": "大型機材が要る",
+   "w": "GPT-4級の最初のオープンモデル"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-01",
+   "f": "open",
+   "m": "DeepSeek",
+   "n": "DeepSeek-R1",
+   "s": "蒸留版はローカル可",
+   "w": "推論のオープン化で価格競争が激化"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-04-05",
+   "f": "open",
+   "m": "Meta",
+   "n": "Llama 4 Scout / Maverick",
+   "s": "ローカル可（大型）",
+   "w": "Llama最後の世代。以後Muse系へ"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2025-08",
+   "f": "open",
+   "m": "OpenAI",
+   "n": "gpt-oss",
+   "s": "Apache 2.0",
+   "w": "OpenAIが再び重みを公開"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-08",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Glimmer 30B",
+   "s": "君の環境（GPUなし）では不可・Kaggle可",
+   "w": "Apache 2.0。24〜32GB機で動くローカル担当"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-10",
+   "f": "open",
+   "m": "Moonshot AI",
+   "n": "Kimi K3.1 Pro",
+   "s": "自前実行は現実的でない・API利用",
+   "w": "2.8T。オープン最強（独立指標47）だが複数GPU級",
+   "top": true
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-10",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Spark Open",
+   "s": "大型機材が要る",
+   "w": "816B。条件付きライセンス"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-12-03",
+   "f": "open",
+   "m": "Alibaba",
+   "n": "Qwen4-35B-A3B",
+   "s": "32GB級。Kaggleで試せる見込み",
+   "w": "Apache 2.0。35B中3Bだけ動く。100万トークン文脈"
+  },
+  {
+   "a": [
+    "free",
+    "local"
+   ],
+   "d": "2026-12-17",
+   "f": "open",
+   "m": "Mistral AI",
+   "n": "Mistral 5 Nano / Flash",
+   "s": "APIも安価",
+   "w": "安いオープン重み（プレビュー）"
+  },
+  {
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "d": "2026-12-18",
+   "f": "open",
+   "m": "Meta",
+   "n": "Muse Glimmer 1.5",
+   "s": "Apache 2.0。Kaggleで試せる見込み",
+   "w": "約30B。消費者GPU1枚で動く。知識面は弱い"
+  },
+  {
+   "f": "anim",
+   "d": "2023-07",
+   "n": "AnimateDiff",
+   "m": "研究チーム（ICLR 2024）",
+   "w": "Stable Diffusionに動きの部品を差し込み、自分の画風・キャラのまま動かせるようにした",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "8GB級GPUで可。Kaggleで試せる"
+  },
+  {
+   "f": "anim",
+   "d": "2024-10",
+   "n": "Runway Act-One",
+   "m": "Runway",
+   "w": "自分の顔の演技をキャラへ移す形が一般化",
+   "a": [
+    "paid"
+   ],
+   "s": "有料枠"
+  },
+  {
+   "f": "anim",
+   "d": "2025-09",
+   "n": "Wan2.2-Animate-14B",
+   "m": "Alibaba",
+   "w": "骨格の動きと顔の微表情を移し、キャラ差し替えまで。Apache 2.0",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "Kaggle GPUで試せる見込み"
+  },
+  {
+   "f": "anim",
+   "d": "2025-11",
+   "n": "SAM 3D Body",
+   "m": "Meta",
+   "w": "普通の動画から全身の骨格・関節回転を取り出す。モーキャプの置き換え",
+   "a": [
+    "free",
+    "local",
+    "frontier"
+   ],
+   "s": "承認済み・Kaggleで実働済み。Damplowで使用中",
+   "top": true
+  },
+  {
+   "f": "anim",
+   "d": "2026",
+   "n": "LTX-2.5",
+   "m": "Lightricks",
+   "w": "音と映像を同期生成するオープン系。AnimateDiffの後継候補",
+   "a": [
+    "free",
+    "local"
+   ],
+   "s": "重み公開"
+  },
+  {
+   "f": "anim",
+   "d": "2026-12-16",
+   "n": "Muse Video 2",
+   "m": "Meta",
+   "w": "参照画像20枚でキャラを保ち30秒。アニメーション用途でも最先端級",
+   "a": [
+    "free",
+    "frontier"
+   ],
+   "s": "Muse内部で使える"
+  }
+ ],
+ "note": "日付は発表日（月までしか確認できないものは月表記）。価格・無料枠は2026-12-21確認時点の二次情報含む。公式発表での再照合は更新予定。",
+ "sources": [
+  {
+   "t": "2026年12月 AI最新モデルまとめ（CATORCE）",
+   "u": "https://catorce.jp/st/knowledge-ai-models-2026-12"
+  },
+  {
+   "t": "ChatGPT・Gemini・Claude最新モデル早見表 2026年12月版",
+   "u": "https://note.com/ai_newskunn/n/nb4d758adb15c"
+  },
+  {
+   "t": "AI Releases Tracker Dec 2026（Vi.ki）",
+   "u": "https://ai.vi.ki/releases"
+  },
+  {
+   "t": "AI Models December 2026（Entagl）",
+   "u": "https://www.entagl.com/blog/ai-models-december-2026-gpt-6-3-claude-fable-gemini-neon"
+  },
+  {
+   "t": "AI Model Release Timeline 2022-2026（AI Wiki）",
+   "u": "https://aiwiki.ai/wiki/ai_model_release_timeline"
+  },
+  {
+   "t": "Every AI model in order（Apple Scoop）",
+   "u": "https://applescoop.org/story/every-ai-model-in-order-gpt-claude-gemini-llama-release-dates"
+  },
+  {
+   "t": "AI Model Leaderboard Dec 2026（ManyMotions）",
+   "u": "https://www.manymotions.com/blog/ai-model-leaderboard"
+  },
+  {
+   "t": "Best AI models right now Dec 2026（AfterPrompt）",
+   "u": "http://afterpromptapp.com/blog/best-ai-models-right-now"
+  },
+  {
+   "t": "AI video 2024-2026: Sora, Veo, Runway, Kling",
+   "u": "https://logicielmac.fr/en/news/ai-generated-video-sora-veo-runway-kling-2024-2026"
+  },
+  {
+   "t": "Best AI Music and Voice Generators 2026",
+   "u": "https://techietory.com/best-ai-music-voice-generators-2026/"
+  },
+  {
+   "t": "Best AI Music Generator 2026（Orange）",
+   "u": "https://orange.reviews/ai-tools/best-ai-music-generator/"
+  },
+  {
+   "t": "Best AI 3D Model Generators（Malox）",
+   "u": "https://malox3d.com/blog/best-ai-3d-model-generators"
+  },
+  {
+   "t": "Best open source 3D AI for 2027（Vi3W）",
+   "u": "https://vi3w.in/guides/best-open-source-3d-ai-2027"
+  },
+  {
+   "t": "Best AI Coding Agents December 2026",
+   "u": "https://vnunetblogs.com/compare/best-ai-coding-agents-december-2026-compared/"
+  },
+  {
+   "t": "Best Open Source LLMs in 2026（TensorFeed）",
+   "u": "https://www.tensorfeed.ai/best-open-source-llms"
+  },
+  {
+   "t": "Text-to-Image Models（AI Wiki）",
+   "u": "https://aiwiki.ai/wiki/text-to-image_models"
+  },
+  {
+   "t": "Abandoned Open Source AI Projects: 2026 Alternatives（アニメーション）",
+   "u": "https://builderai.tools/blog/abandoned-ai-projects-2026-what-to-use-instead"
+  }
+ ],
+ "updated": "2026-12-21",
+ "app": {
+  "name": "モデルタイムライン",
+  "icon": "ジャービス（アークリアクター風の光る輪）",
+  "future": [
+   "N.A.G.I.内の1画面へ移行済み（v1.24）。音声で聞くと最先端を答え、年表を一緒に辿る連携は未実装",
+   "新モデルが出たら自動でカード追加（更新の仕組みは未決定）",
+   "2026年のモデル情報を公式発表で再照合する（現在は二次情報中心）",
+   "各モデルに公式リンクと実例（画像・動画・音声）を付ける"
+  ]
+ }
+};
+const $=s=>document.querySelector(s);
+const CHIP={frontier:"最先端",free:"無料枠",paid:"課金",local:"ローカル可",ended:"終了"};
+const COLORS={llm:"#e8b45a",image:"#ff6a55",video:"#7fa8d9",anim:"#c792ea",voice:"#7fc97f",music:"#e2704e","3d":"#5ac8c0",agent:"#d9a441",open:"#9ccc65"};
+let curField=null,curFilter="all",newest=true;
+window.__tlDetailOpen=false;
+$("#tl-upd").textContent=TL_DATA.updated;
+function ring(c){return `<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${c}" stroke-width="4" opacity=".5"/><circle cx="50" cy="50" r="35" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="13 8"/><circle cx="50" cy="50" r="15" fill="${c}"/></svg>`}
+function modelsOf(id){return TL_DATA.models.filter(m=>m.f===id).sort((a,b)=>b.d.localeCompare(a.d))}
+function frontierOf(id){return modelsOf(id).find(m=>m.top)||modelsOf(id)[0]}
+$("#tl-grid").innerHTML=TL_DATA.fields.map(f=>{const fr=frontierOf(f.id);return `<button class="tl-gcard" data-id="${f.id}">${ring(COLORS[f.id])}<h2>${f.label}</h2><div class="desc">${f.desc}</div><div class="meta">モデル ${modelsOf(f.id).length}件<br>最先端 <span class="front">${fr.n}</span><br>${fr.d} ・ ${fr.m}</div></button>`}).join("");
+$("#tl-plan").innerHTML=TL_DATA.app.future.map(x=>`<li>${x}</li>`).join("");
+$("#tl-src").innerHTML="情報源（2026-12-21確認）<br>"+TL_DATA.sources.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`).join("<br>");
+function card(m){return `<article class="tl-card ${m.a.includes("frontier")?"frontier":""}"><div class="tl-date">${m.d}</div><h3>${m.n}</h3><div class="tl-maker">${m.m}</div><div class="tl-what">${m.w}</div><div class="tl-shoma"><b>君が使えるか：</b>${m.s}</div><div class="tl-chips">${m.a.map(a=>`<span class="tl-chip ${a}">${CHIP[a]}</span>`).join("")}</div></article>`}
+function renderDetail(){
+ const f=TL_DATA.fields.find(x=>x.id===curField);
+ $("#tl-dtitle").textContent=f.label;$("#tl-ddesc").textContent=f.desc+"。最先端から過去へ辿る年表。";
+ let ms=modelsOf(curField);
+ if(curFilter!=="all")ms=ms.filter(m=>m.a.includes(curFilter));
+ if(!newest)ms=[...ms].reverse();
+ if(!ms.length){$("#tl-list").innerHTML=`<div class="tl-empty">この条件のモデルはありません</div>`;return}
+ let html="",year="";
+ const fr=ms.filter(m=>m.a.includes("frontier"));
+ if(newest&&curFilter==="all"&&fr.length)html+=`<div class="tl-fhead">今の最先端</div><div class="tl-tl">${fr.map(card).join("")}</div><div class="tl-fhead">年表（新しい順）</div>`;
+ html+=`<div class="tl-tl">`;
+ for(const m of ms){const y=m.d.slice(0,4);if(y!==year){year=y;html+=`<div class="tl-year">${y}</div>`}html+=card(m)}
+ html+=`</div>`;$("#tl-list").innerHTML=html;
+}
+function openField(id){curField=id;curFilter="all";newest=true;
+ document.querySelectorAll("#tl-filters .tl-pill[data-f]").forEach(p=>p.classList.toggle("on",p.dataset.f==="all"));
+ $("#tl-sort").textContent="新しい順 ↓";
+ $("#tl-top").classList.add("tl-hide");$("#tl-detail").classList.remove("tl-hide");
+ window.__tlDetailOpen=true;renderDetail();
+ const sc=document.getElementById("scroller");if(sc)sc.scrollTop=0;
+ const d=$("#tl-detail");d.classList.remove("slide-in");void d.offsetWidth;d.classList.add("slide-in");
+ d.addEventListener("animationend",()=>d.classList.remove("slide-in"),{once:true});}
+window.__tlBack=function(){$("#tl-detail").classList.add("tl-hide");$("#tl-top").classList.remove("tl-hide");
+ window.__tlDetailOpen=false;const sc=document.getElementById("scroller");if(sc)sc.scrollTop=0;};
+$("#tl-grid").addEventListener("click",e=>{const b=e.target.closest(".tl-gcard");if(b)openField(b.dataset.id)});
+$("#tl-back").onclick=()=>window.__tlBack();
+$("#tl-filters").addEventListener("click",e=>{const p=e.target.closest(".tl-pill[data-f]");if(!p)return;curFilter=p.dataset.f;
+ document.querySelectorAll("#tl-filters .tl-pill[data-f]").forEach(x=>x.classList.toggle("on",x===p));renderDetail()});
+$("#tl-sort").onclick=()=>{newest=!newest;$("#tl-sort").textContent=newest?"新しい順 ↓":"古い順 ↑";renderDetail()};
+$("#tl-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#tl-seg button").forEach(x=>x.classList.toggle("on",x===b));
+ const sec=document.getElementById("tab-timeline");sec.classList.remove("sz-s","sz-l");
+ if(b.dataset.sz!=="m")sec.classList.add("sz-"+b.dataset.sz);});
+$("#tl-q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();
+ if(!q){$("#tl-results").innerHTML="";$("#tl-grid").classList.remove("tl-hide");return}
+ const hits=TL_DATA.models.filter(m=>(m.n+" "+m.m+" "+m.w).toLowerCase().includes(q)).sort((a,b)=>b.d.localeCompare(a.d));
+ $("#tl-grid").classList.add("tl-hide");
+ $("#tl-results").innerHTML=hits.length?`<div class="tl-fhead">検索結果 ${hits.length}件</div><div class="tl-tl">${hits.map(card).join("")}</div>`:`<div class="tl-empty">見つかりませんでした</div>`});
+})();
 </script>
 <script>
 /* 更新確認 v1.18: 開いた時だけ最新版を確認し、新しければ1回だけ読み直す。
