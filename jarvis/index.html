@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2E353B">
-<meta name="app-version" content="1.24">
+<meta name="app-version" content="1.25">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
 <style>
 /* UI v1.10 移植台帳: 母体は33RPM v3.340 (~/workspace/music-standalone/index.html)。
@@ -241,9 +241,16 @@ body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 .tl-lead b{color:var(--tx)}
 .tl-search{width:100%;font-size:16px;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--tx);outline:none;font-family:inherit}
 .tl-search:focus{border-color:var(--acc)}
-.tl-seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;margin:12px 0;width:max-content}
-.tl-seg button{border:0;background:transparent;color:var(--sub);font-size:13px;padding:6px 16px;border-radius:999px;cursor:pointer;-webkit-touch-callout:none;user-select:none;font-family:inherit;min-height:0;box-shadow:none}
-.tl-seg button.on{background:var(--acc);color:#191204;font-weight:700}
+/* v1.25: サイズ切替を図鑑トップのセグメント型（.modebar）に統一。本人指摘「サイズボックスがいつもと違う」。
+   型は図鑑ソースの .modebar＋.moderow .modebar（セル40px固定）から移植し、色だけN.A.G.I.テーマ変数へ。
+   グリッドアイコンは図鑑 modeIcon と同じ式（列数＝グリッドの細かさ: 大1x1・中2x2・小3x3）。 */
+.tl-seg{display:flex;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;touch-action:pan-y}
+.tl-seg button{flex:0 0 40px;width:40px;background:none;background-image:none;border:none;border-left:1px solid var(--line);padding:9px 0;font-size:12.5px;letter-spacing:.06em;color:var(--sub);font-family:inherit;min-height:48px;cursor:pointer;-webkit-touch-callout:none;user-select:none;box-shadow:none}
+.tl-seg button svg{width:19px;height:19px;display:block;margin:0 auto}
+.tl-seg button:first-child{border-left:none}
+.tl-seg button.on{color:var(--tx);font-weight:600;box-shadow:inset 0 -3px 0 var(--acc)}
+/* 全体の button.on（金塗り）より型を優先する */
+body[data-wtheme] .tl-seg button.on{background:none;background-image:none;color:var(--tx);border-color:var(--line);box-shadow:inset 0 -3px 0 var(--acc)}
 .tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tl-grid>*{min-width:0}
 .tl-gcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;cursor:pointer;text-align:left;color:var(--tx);width:100%;-webkit-touch-callout:none;user-select:none;transition:transform .12s,border-color .12s;font-family:inherit;box-shadow:none}
 .tl-gcard:active{transform:scale(.98);border-color:var(--acc)}
@@ -366,7 +373,7 @@ body[data-wtheme="1"] #conndot.talk{box-shadow:0 0 6px rgba(231,171,56,.8)}
 </head>
 <body>
 <header><div class="hrow">
-<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span><span class="topcount" id="topcount" title="未同期の件数"></span></div><div class="hsp"></div><span id="verBadge">v1.24</span>
+<div class="brand"><h1>N.A.G.I.<span class="nagi">凪</span></h1><span id="conndot" title="会話の接続状態（緑＝接続中／灰＝未接続）。データ同期ではない"></span><span class="hsub">NEED ANYTHING? GOT IT.</span><span class="topcount" id="topcount" title="未同期の件数"></span></div><div class="hsp"></div><span id="verBadge">v1.25</span>
 <button type="button" id="boxbtn" class="iconbtn" aria-label="メモ" title="メモ"><img class="win95-icon" data-icon="box" alt="" aria-hidden="true" draggable="false"></button>
 <button type="button" id="bell" class="iconbtn" aria-label="通知"><img class="win95-icon" data-icon="bell" alt="" aria-hidden="true" draggable="false"><span id="bellbdg"></span></button>
 <button type="button" id="setbtn" class="iconbtn" aria-label="設定" aria-current="false"><img class="win95-icon" data-icon="gear" alt="" aria-hidden="true" draggable="false"></button>
@@ -430,7 +437,7 @@ N.A.G.I.は凪。Not A Great Intelligence（大した知能じゃない）、Nee
 <div id="tl-top">
 <p class="tl-lead">研究所から1年遅れた世界ではなく、<b>今の最先端</b>を見るための年表。<br>ジャンルのカードを押すと、最先端モデルから過去まで辿れます。<br><span id="tl-upd"></span> 時点</p>
 <input class="tl-search" id="tl-q" type="search" placeholder="モデル名で検索（例：Sora、Fable、SAM）" aria-label="モデル名で検索">
-<div class="tl-seg" id="tl-seg"><button data-sz="l">大</button><button data-sz="m" class="on">中</button><button data-sz="s">小</button></div>
+<div class="tl-seg" id="tl-seg" role="group" aria-label="表示の大きさ"><button data-sz="l" aria-label="大"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.0" y="3.0" width="18.0" height="18.0" rx="1"/></svg></button><button data-sz="m" class="on" aria-label="中"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.0" y="3.0" width="8.2" height="8.2" rx="1"/><rect x="12.8" y="3.0" width="8.2" height="8.2" rx="1"/><rect x="3.0" y="12.8" width="8.2" height="8.2" rx="1"/><rect x="12.8" y="12.8" width="8.2" height="8.2" rx="1"/></svg></button><button data-sz="s" aria-label="小"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.0" y="3.0" width="4.9" height="4.9" rx="1"/><rect x="9.5" y="3.0" width="4.9" height="4.9" rx="1"/><rect x="16.1" y="3.0" width="4.9" height="4.9" rx="1"/><rect x="3.0" y="9.5" width="4.9" height="4.9" rx="1"/><rect x="9.5" y="9.5" width="4.9" height="4.9" rx="1"/><rect x="16.1" y="9.5" width="4.9" height="4.9" rx="1"/><rect x="3.0" y="16.1" width="4.9" height="4.9" rx="1"/><rect x="9.5" y="16.1" width="4.9" height="4.9" rx="1"/><rect x="16.1" y="16.1" width="4.9" height="4.9" rx="1"/></svg></button></div>
 <div class="tl-grid" id="tl-grid"></div>
 <div id="tl-results"></div>
 <div class="tl-plan"><h2>更新予定</h2><ul id="tl-plan"></ul></div>
@@ -1341,7 +1348,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
 $("boxbtn").addEventListener("click",()=>showTab("memo"));
 $("setbtn").addEventListener("click",()=>{if(currentTab!=="settings")showTab("settings",{slide:true});else{openPanel=null;renderSettings();}});
 // update history / bell
-const HISTORY=[["v1.24","モデルタイムラインをN.A.G.I.内の1画面へ移した。下部タブに「年表」を追加し、ジャンル9つ・モデル135件の年表（検索・絞り込み・大きさ切替つき）をそのまま移植。ジャンル詳細は左スワイプで一覧へ戻れる。単独アプリ版は残してあるが、今後はこちらの年表が正。ショートカットの再追加は不要。"],["v1.23","タイトル行もアプリカラーに。銀灰だったヘッダー行の地をガンメタル（質感テーマに追随）にし、文字はアイボリー、金字は金の光のまま読みやすく調整。形・寸法・丸と版の位置はDamplow統一のまま、銀灰はボタン3つだけに残した。"],["v1.22","上の帯の色の真因を修理。iOS26以降は帯の色指定を無視して画面上端の要素の背景色を拾うため、ヘッダー要素自体の背景をアプリカラーのガンメタルにし、銀灰は内側の行だけに移した（33RPMで実測された形）。行の位置・寸法はそのまま。ショートカットの再追加は不要。"],["v1.21","ヘッダーをDamplow v7.519と統一。上の帯を銀灰からアプリカラーのガンメタルにし、タイトル・丸・副題・件数・版・ボタンの並びと余白をDamplowと同じに。マイク・カメラ許可を保つためSafariで開く形は維持し、帯はページ内でもアプリカラーで塗る形にした。"],["v1.20","ヘッダーの位置を下げた。実機でヘッダー全体がぼやけていたのは、ステータスバー直下の約33ptにiOSのブラーが被る帯があり、ヘッダーがその中に入っていたため。安全領域が0の時も最低38px下げてブラー帯の下に置く形にし、金字サブタイトルも途中で切れないよう字間と大きさを詰めた。"],["v1.19","ヘッダーをDamplow v7.518の形に統一。銀灰の帯にロゴ・接続ドット・金字・未同期件数・版表示、右に箱（メモ）・ベル・歯車の四角いベベルボタン。小さい文字の描き方もDamplowと同じにしてボケを解消。表示領域への枠追加はしていない。"],["v1.18","版表示を大きく濃くして読みやすくした。開いた時に新しい版が出ていないか確認し、出ていたら1回だけ読み直す更新確認を追加（操作中は勝手に更新せず、読み直しは1回だけ）。"],["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
+const HISTORY=[["v1.25","年表タブのサイズ切替を、いつもの図鑑トップのセグメント型に統一した。丸みのあるバーにセル区切り、グリッドアイコン、選択中の下に金の下線。大きさの3段階（大・中・小）と動作はそのまま。ショートカットの再追加は不要。"],["v1.24","モデルタイムラインをN.A.G.I.内の1画面へ移した。下部タブに「年表」を追加し、ジャンル9つ・モデル135件の年表（検索・絞り込み・大きさ切替つき）をそのまま移植。ジャンル詳細は左スワイプで一覧へ戻れる。単独アプリ版は残してあるが、今後はこちらの年表が正。ショートカットの再追加は不要。"],["v1.23","タイトル行もアプリカラーに。銀灰だったヘッダー行の地をガンメタル（質感テーマに追随）にし、文字はアイボリー、金字は金の光のまま読みやすく調整。形・寸法・丸と版の位置はDamplow統一のまま、銀灰はボタン3つだけに残した。"],["v1.22","上の帯の色の真因を修理。iOS26以降は帯の色指定を無視して画面上端の要素の背景色を拾うため、ヘッダー要素自体の背景をアプリカラーのガンメタルにし、銀灰は内側の行だけに移した（33RPMで実測された形）。行の位置・寸法はそのまま。ショートカットの再追加は不要。"],["v1.21","ヘッダーをDamplow v7.519と統一。上の帯を銀灰からアプリカラーのガンメタルにし、タイトル・丸・副題・件数・版・ボタンの並びと余白をDamplowと同じに。マイク・カメラ許可を保つためSafariで開く形は維持し、帯はページ内でもアプリカラーで塗る形にした。"],["v1.20","ヘッダーの位置を下げた。実機でヘッダー全体がぼやけていたのは、ステータスバー直下の約33ptにiOSのブラーが被る帯があり、ヘッダーがその中に入っていたため。安全領域が0の時も最低38px下げてブラー帯の下に置く形にし、金字サブタイトルも途中で切れないよう字間と大きさを詰めた。"],["v1.19","ヘッダーをDamplow v7.518の形に統一。銀灰の帯にロゴ・接続ドット・金字・未同期件数・版表示、右に箱（メモ）・ベル・歯車の四角いベベルボタン。小さい文字の描き方もDamplowと同じにしてボケを解消。表示領域への枠追加はしていない。"],["v1.18","版表示を大きく濃くして読みやすくした。開いた時に新しい版が出ていないか確認し、出ていたら1回だけ読み直す更新確認を追加（操作中は勝手に更新せず、読み直しは1回だけ）。"],["v1.17","右スライドで入る画面（設定・声・声の調節・通知）は左スワイプで開いた元の画面に戻れるようにした。タブのトップでは戻らず、スライダーや入力欄の操作はそのまま優先される。"],["v1.16","ヘッダーの位置とボケをArcanumに合わせて修理。ロゴ・ドット・金字を同じ1行にし、上余白と版表示の下寄せ、ベル・歯車36x33をArcanumと同じ位置に。ボケはヘッダーだけ文字の描き方が本文と違っていたのが原因で、本文と同じ描き方に統一した。"],["v1.15","ヘッダーのボケを修理。金属グラデーションを文字の下から外して地色をベタにし、ロゴ・サブタイトル・版表示の合成太字と半透明をやめてArcanumと同じ鮮明さに。寸法と金属配色は維持。"],["v1.14","UIの色を金属感のある配色に。既定はガンメタル（金属面・面取りハイライト・継ぎ目、金は光と操作焦点のみ）、質感設定にシルバーを追加。型と寸法はそのまま。"],["v1.13","ヘッダーをArcanumと同じ細い1行に。ロゴ・接続ドット・金字サブタイトル・右寄せの小さい版表示、ベルと歯車を小さく（当たり判定は維持）、大きな色帯を撤去。ドットは同期ではなく会話の接続状態。"],["v1.12","カメラが開けない時の理由（許可なし・他アプリ使用中など）を通常画面に表示。マイクとカメラの取得を分け、カメラだけ失敗しても音声会話は続く形に。カメラ取得済みなら接続状態によらずプレビューを表示。"],["v1.11","アプリアイコン背景を中心真っ白から外側濃ベージュ（ダルトーン）のグラデーションに変更。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.10","クリック音を追加（Damplowと全く同じ素材・鳴る条件、音量2%固定・調節バーなし。設定のサウンドでオン／オフだけ切替）。"],["v1.9","アプリアイコンを自前のハイテク金属部屋（白地・41色）に差し替え。ホーム画面への反映はショートカットの削除・再追加が必要。"],["v1.8","設定の入口を右上の歯車だけに統一（下部タブはTalk・文字起こし・メモの3つ）。歯車とベルのタップ判定を強化。"],["v1.7","UIを作り直し。33RPMの型（画面シェル・設定アコーディオン・ドット絵アイコン）を移植し、状態カード撤去、通知モーダル、声調節の圧縮、STOP常時操作に対応。"],
 ["v1.6","古いWindows風UI（33RPM/Damplow型）、Talk・文字起こし・メモ・設定タブ、通知ベル、声30種と調節スライダー、会話データの送信待ち領域を追加。"],
 ["v1.5","図鑑寄りUI（方向違いのためv1.6で置き換え）。"],
 ["v1.4","N.A.G.I.へ改名。凪、Not A Great Intelligence、Need Anything? Got It."],
@@ -1418,7 +1425,7 @@ const SET_GROUPS=[
  ["表示",[["text","文字サイズ",()=>Math.round(ui.fscale*100)+"%","panel"],
         ["texture","画面の質感",()=>(THEME_NAME[ui.theme]||("パターン"+ui.theme))+(ui.grain?"・粒あり":"・粒なし"),"panel"]]],
  ["データ",[["data","データ・接続",()=>'<span id="syncVal">未接続・未同期 '+unsynced+' 件</span>',"panel"],
-        ["about","このアプリについて",()=>"v1.24","panel"],
+        ["about","このアプリについて",()=>"v1.25","panel"],
         ["dev","開発者モード",()=>ui.dev?"オン":"オフ","panel"]]],
 ];
 let openPanel=null;
@@ -1535,12 +1542,12 @@ function buildPanel(kind,body){
   $("retNone").onclick=()=>{ui.retention="none";saveUi();renderSettings();};
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const el=$("capNote");if(el)el.textContent="端末内データ容量：使用 約"+Math.round((e.usage||0)/1024)+"KB / 上限 約"+Math.round((e.quota||0)/1048576)+"MB";});
   outboxCount().then(n=>{const el=$("syncVal2");if(el)el.textContent=n+" 件";});}
- else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.24（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
+ else if(kind==="about"){body.innerHTML='<div class="note">N.A.G.I. v1.25（凪）。Not A Great Intelligence、Need Anything? Got It. N+AGIで、AGIではない。<br>道具は現在時刻、計算、Wikipedia検索、試験メモ。基本プロフィールの記憶だけを持ち、日記・家計・秘密・アカウントとは接続していない。<br>更新履歴は通知ベルから見る。</div>';}
  else if(kind==="dev"){body.innerHTML='<div class="row"><button id="devBtn" class="'+(ui.dev?"on":"")+'">開発者モード '+(ui.dev?"オン":"オフ")+'</button></div>'+
   (ui.dev?'<div class="note" id="devInfo"></div><div id="devSlot"></div>':'<div class="note">オンにすると診断ログが出る。秘密情報は出さない。</div>');
   if(ui.dev){const dl=$("devlog");dl.style.display="";$("devSlot").appendChild(dl);
    const upd=()=>{const el=$("devInfo");if(!el)return;const s=window.__nagiState||{};
-    el.textContent="版 v1.24 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
+    el.textContent="版 v1.25 / モデル gemini-live / セッション "+sessionId+" / 接続 "+(s.conn||"-")+" / 会話 "+(s.conv||"-")+" / デバイス "+(s.dev||"-")+" / 作業 "+(s.work||"-")+" / 同期キュー 未同期 "+unsynced+" 件";};
    upd();outboxCount().then(upd);}
   $("devBtn").onclick=()=>{ui.dev=!ui.dev;saveUi();renderSettings();};}
 }
